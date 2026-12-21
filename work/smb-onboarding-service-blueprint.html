@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sample: SMB onboarding service blueprint · Michael W. Mitchell</title><meta name="description" content="A neutral, illustrative service blueprint of a small-business onboarding journey, frontstage to backstage, built with Claude.">
+<link rel="stylesheet" href="../style.css">
+<style>
+.bpwrap{overflow-x:auto;margin:1.5rem 0;border:1px solid var(--line);border-radius:12px}
+table.sbp{border-collapse:separate;border-spacing:0;min-width:64rem;width:100%;font-size:.84rem;line-height:1.45}
+table.sbp th,table.sbp td{padding:.6rem .7rem;vertical-align:top;text-align:left;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+table.sbp thead th{background:rgba(255,210,60,.14);color:var(--ink);font-weight:600;position:sticky;top:0}
+table.sbp th[scope=row]{width:8.5rem;background:rgba(255,255,255,.05);color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+table.sbp tr.vis td,table.sbp tr.vis th{border-top:2px dashed var(--y);}
+table.sbp tr.vis th{color:var(--y)}
+table.sbp td.pain{background:rgba(255,90,90,.08)}table.sbp td.opp{background:rgba(120,200,255,.08)}table.sbp td.qw{background:rgba(255,210,60,.10)}
+table.sbp ul{margin:0;padding-left:1rem}
+.tag{display:inline-block;font-size:.7rem;font-weight:600;border:1px solid currentColor;border-radius:99px;padding:0 .5rem;margin-right:.25rem;color:var(--y)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;margin:1rem 0}
+.cols>div{border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem;background:rgba(255,255,255,.04)}
+.cols h3{margin:0 0 .4rem;font-size:1rem}.cols p{margin:0;font-size:.92rem}
+.legend{font-size:.85rem;color:var(--muted)}
+</style></head>
+<body><div class="wrap">
+<header class="site"><a class="name" href="../index.html">Michael W. Mitchell</a>
+<nav><a href="../index.html" aria-current=page>Work</a><a href="../archive.html">Archive</a><a href="../about.html">About</a><a href="mailto:michael@michaelwmitchell.com">Contact</a></nav></header>
+
+<article class="wide"><p class="eyebrow">Service design sample · Illustrative · Built with Claude</p>
+<h1>A small-business onboarding service blueprint</h1>
+<p class="lede">A neutral sample of how I map a service end to end: what the customer does, what they see, what people and systems do behind the line of visibility, where it hurts, and what to fix first. Frontstage and backstage on one page.</p>
+<div class="facts"><div><b>Format</b>Service blueprint, six phases, eight lanes</div><div><b>Subject</b>A generic B2B onboarding journey for a small business (invented example)</div><div><b>Built with</b>Claude, with my framing and critique at every step</div><div><b>Data</b>None. No real client, company or customer data</div></div>
+<p><strong>Read this first:</strong> this is an illustrative example, not a client engagement. Every step, system name and pain point is a plausible pattern I invented to show the method. It contains no figures, and I have deliberately not quantified anything: in a real engagement, the volume, cost-to-serve and business-impact numbers come from the journey analysts and finance partners, and they are the lanes I would add next.</p>
+
+<h2>The service in one paragraph</h2>
+<p>A small business buys a subscription service online. To become a working customer it must create an account, prove who it is, connect its existing data, configure the service, see a first useful result and, if something goes wrong, reach a person. Each of those moments is a handoff between a screen, a system and a team, and the customer experiences all of them as one thing: “how long until this works for me?”</p>
+
+<h2>The blueprint</h2>
+<p class="legend">Scroll sideways on small screens. The dashed line is the line of visibility: everything above it the customer can see, everything below it they cannot, but they feel its effects.</p>
+<div class="bpwrap" role="region" aria-label="Service blueprint table, scrollable" tabindex="0"><table class="sbp">
+<thead><tr><th></th><th scope="col">1. Discover and sign up</th><th scope="col">2. Verify the business</th><th scope="col">3. Connect data and set up</th><th scope="col">4. First value</th><th scope="col">5. Get help</th><th scope="col">6. First 30 days</th></tr></thead>
+<tbody>
+<tr><th scope="row">Customer actions</th><td>Compares options, picks a plan, creates an account</td><td>Enters business details, uploads documents, confirms an owner</td><td>Imports existing records, invites a colleague, picks settings</td><td>Looks for a first result, checks it against what they know</td><td>Hits a snag, searches help, chats or emails support</td><td>Uses the service weekly, adds teammates, considers upgrading</td></tr>
+<tr><th scope="row">Frontstage: what they see</th><td>Pricing page, sign-up form, welcome email</td><td>Verification form, status banner, “we’ll email you” message</td><td>Setup checklist, import screen, progress indicator</td><td>Dashboard with a first result, suggested next step</td><td>Help center, chat widget, a support agent’s reply</td><td>Check-in emails, in-product tips, an account manager for larger accounts</td></tr>
+<tr class="vis"><th scope="row">Line of visibility</th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><th scope="row">Backstage: people and process</th><td>Sales hands a lead to onboarding when the customer mentions a custom need</td><td>Compliance analyst reviews anything the automatic check cannot clear</td><td>Implementation specialist is brought in for large or messy imports</td><td>Customer success reviews accounts that have not reached first value</td><td>Support triages, escalates to engineering or billing, then replies</td><td>Customer success plans outreach for accounts at risk of leaving</td></tr>
+<tr><th scope="row">Systems</th><td>Web app, billing, CRM, email service</td><td>Identity and document verification tool, case queue</td><td>Import service, data store, permissions, analytics events</td><td>Analytics pipeline, notification service</td><td>Ticketing, chat, knowledge base, internal chat</td><td>CRM, product analytics, email automation</td></tr>
+<tr><th scope="row">Pain points</th><td class="pain"><ul><li>Plan names do not match what the customer needs</li><li>A sales conversation is not visible to onboarding</li></ul></td><td class="pain"><ul><li>Customer does not know how long review takes</li><li>Rejections give no reason and no next step</li></ul></td><td class="pain"><ul><li>Imports fail on unexpected formats</li><li>Setup questions ask for what the customer already provided</li></ul></td><td class="pain"><ul><li>First result takes too many steps to reach</li><li>Customer cannot tell whether the data is right</li></ul></td><td class="pain"><ul><li>Customer repeats their story to each new person</li><li>Support cannot see what the customer saw</li></ul></td><td class="pain"><ul><li>Nobody owns accounts that go quiet</li><li>Signals live in three tools</li></ul></td></tr>
+<tr><th scope="row">Opportunities</th><td class="opp"><ul><li>Carry the sales context into onboarding automatically</li></ul></td><td class="opp"><ul><li>Show review status and an honest time range</li><li>Explain what is missing when a check fails</li></ul></td><td class="opp"><ul><li>Read the customer’s files instead of asking again</li><li>Flag import problems in plain language</li></ul></td><td class="opp"><ul><li>Lead with a result, then ask for what is missing</li></ul></td><td class="opp"><ul><li>Give support a replay of the customer’s journey</li><li>Hand off with the full case history</li></ul></td><td class="opp"><ul><li>One shared view of account health</li><li>Name an owner for every quiet account</li></ul></td></tr>
+<tr><th scope="row">Quick wins</th><td class="qw"><span class="tag">Days</span>Add a “what happens next” line to the welcome email</td><td class="qw"><span class="tag">Days</span>Rewrite rejection messages with the reason and the fix</td><td class="qw"><span class="tag">Weeks</span>Pre-fill setup answers from sign-up data</td><td class="qw"><span class="tag">Weeks</span>Add a sample result so the dashboard is never empty</td><td class="qw"><span class="tag">Days</span>Add the customer’s last three screens to the ticket template</td><td class="qw"><span class="tag">Days</span>Assign an owner field to every account in the CRM</td></tr>
+</tbody></table></div>
+<p class="legend">Quick wins are sized by effort, not by impact. Impact needs data this sample does not have.</p>
+
+<h2>How I read a blueprint</h2>
+<div class="cols">
+<div><h3>Where the line is leaky</h3><p>The worst moments sit where a customer-facing promise depends on a backstage handoff: phases 2 and 5. The screen is fine; the queue behind it is the experience.</p></div>
+<div><h3>Where information is re-asked</h3><p>Phases 1, 3 and 5 all ask the customer for something another team already knows. That is the cheapest friction to remove and the easiest to defend.</p></div>
+<div><h3>Where nobody owns the outcome</h3><p>Phase 6 has no single owner. In a real engagement I would take this to the journey owner, with finance and analytics, to size what quiet accounts cost.</p></div>
+</div>
+
+<h2>How AI made the work faster and better</h2>
+<p>I worked in Claude throughout, as a collaborator I direct and check, not as a generator I trust. The working pattern is the point of this section.</p>
+<ol class="steps">
+<li><b>Frame.</b>I wrote the scope, the phases and the lanes. Claude challenged them, for example by asking where a handoff between people was missing.</li>
+<li><b>Draft the first pass in minutes.</b>Claude produced a full first blueprint, which gave me something concrete to critique instead of a blank canvas. Doing this by hand takes a working session.</li>
+<li><b>Critique and rewrite.</b>I cut generic pain points, rewrote any that were not observable, and asked Claude to flag every pain point it could not trace to a lane above it. That test removed the fluff.</li>
+<li><b>Generate alternatives.</b>I asked for a second reading with different phase boundaries, then chose which one matched how customers talk about the journey.</li>
+<li><b>Check for gaps and contradictions.</b>Claude compared lanes against each other: a system with no owning team, a frontstage promise with no backstage process, an opportunity that depended on a system that is not in the lane.</li>
+<li><b>Build the page.</b>The blueprint is plain HTML, which is how I increasingly share work: no tool to open, easy to read on any device and easy to version.</li></ol>
+<p><strong>What stayed human:</strong> deciding what the service is, which pain is worth fixing first, and what is true. A model will happily invent a plausible pain point. In real work, every cell would be tied to research, operational data or an observed session, and the AI’s job is to speed up the synthesis and expose the gaps, not to supply the evidence.</p>
+
+<h2>What I would do in the first 30 to 60 days of a real engagement</h2>
+<ul><li>Map the real onboarding journey, frontstage and backstage, with the people who run each lane.</li>
+<li>Tie each pain point to evidence: research, operational data or support volume.</li>
+<li>Size opportunities with journey analysts and finance: volume, cost to serve and business impact.</li>
+<li>Turn the quick wins into a short list the team can act on, and feed the method and template back into the journey management practice.</li></ul>
+<p><a class="btn" href="gifty.html">See a real blueprint: Gifty</a> &nbsp; <a href="../index.html">← All work</a></p></article>
+<footer class="site"><div><a href="https://www.linkedin.com/in/michaelwmitchell/">LinkedIn</a><a href="https://www.behance.net/michaelmitchell">Behance</a><a href="mailto:michael@michaelwmitchell.com">Email</a></div><div>© 1999–2026 Michael W. Mitchell</div></footer>
+</div></body></html>
