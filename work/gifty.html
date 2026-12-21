@@ -1,21 +1,112 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Becoming an AI-forward designer · Gifty</title><meta name="description" content="How Gifty's founding team grew up AI-first.">
-<meta property="og:title" content="Becoming an AI-forward designer · Gifty"><meta property="og:description" content="How Gifty's founding team grew up AI-first.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="../style.css"></head>
+<title>Gifty: running a company’s operating system with AI · Michael W. Mitchell</title><meta name="description" content="How I built and ran the AI operating system and service blueprint for a small, cross-timezone startup.">
+<link rel="stylesheet" href="../style.css"></head>
 <body><div class="wrap">
 <header class="site"><a class="name" href="../index.html">Michael W. Mitchell</a>
 <nav><a href="../index.html" aria-current=page>Work</a><a href="../archive.html">Archive</a><a href="../about.html">About</a><a href="mailto:michael@michaelwmitchell.com">Contact</a></nav></header>
-
-<article><p class="eyebrow">Gifty · Fractional CDO and acting COO · 2025–now</p><h1>Becoming an AI-forward designer</h1>
-<p class="lede">How a small founding team grew up AI-first instead of retrofitting AI onto an old process.</p>
-<div class="facts"><div><b>Role</b>Co-founder, fractional CDO</div><div><b>Tools</b>Claude, Figma, Slack</div><div><b>Team</b>Founders and one developer</div></div>
-<h2>Three phases</h2>
-<p><strong>Manual (mid-2025).</strong> My cofounder and I worked the problem by hand: sketches and wireframes in Figma, reviewed through comments and call summaries, revised screen by screen.</p>
-<p><strong>AI adoption.</strong> ChatGPT first, then Claude as the primary tool.</p>
-<p><strong>AI-first team.</strong> A shared knowledge base fed by twice-daily AI sweeps of our Slack channels and call notes. When I ask Claude to update a flow, I name the sources and the rules: newer dated decisions outrank older comments, and anything that looks stale gets flagged instead of implemented. Claude revises the screens in Figma and leaves a note on each change saying what changed, why, and from which source. I review, critique and decide when it’s done.</p>
-<p class="note">The full case study is being finished now. In the meantime, the interactive prototypes are live.</p>
-<p><a class="btn" href="https://michaelwmitchell.github.io/gifty-prototypes/">See the prototypes</a></p>
+<article class="wide"><p class="eyebrow">Featured · Gifty · Co-founder and fractional CDO · 2025–now</p>
+<h1>Running a company’s operating system with AI</h1>
+<p class="lede">I design Gifty’s product and service, and I built the AI system that keeps a three-person, cross-timezone team aligned: a shared knowledge base, scheduled AI sweeps, written guardrails, a service blueprint and a tested handoff.</p>
+<div class="facts"><div><b>Role</b>Co-founder, fractional CDO; design and operations</div><div><b>Team</b>Two US founders, one contract developer ten to eleven hours ahead</div><div><b>Tools</b>Claude, ChatGPT, Figma, Slack, Google Drive, GitHub, Canva</div><div><b>Status</b>Pre-launch</div></div>
+<p class="casebtn"><a class="btn" href="https://claude.ai/artifact/LbFwsRvzD75vT9PvXKAAzS?sk=uoEmsNEMVwCTxQIWlbfXBg" target="_blank" rel="noopener">Read the AI-forward service design case study →</a><span class="muted" style="display:block;margin-top:.6rem">The full playbook: principles, capability map, service blueprint, AI touchpoints, ops loop and roadmap.</span></p>
+<h2>The problem</h2>
+<p>Decisions were scattered across five tools and three time zones: Slack, calls, Drive, GitHub and Figma. Nobody could say which fact was current. A small team cannot afford status meetings, and an eleven-hour gap makes them impossible anyway.</p>
+<h2>One map of the whole experience</h2>
+<figure><img data-nolb="1" id="mapimg" role="button" tabindex="0" aria-label="Open the zoomable map" style="cursor:zoom-in" src="../img/gifty-app-map/app-map.webp" data-full="../img/gifty-app-map/app-map-full.webp" width="1600" height="572" loading="lazy" alt="A Figma page laying out every Gifty flow on one screen: MVP columns for Send, Status emails, Receive and Menu items, a Post-MVP column, each flow at mobile, tablet and desktop widths, and a Tweaks and experiments band below"><figcaption>My Figma page doubles as an app map. Click to open the zoomable map.</figcaption></figure>
+<p><a class="btn" id="mapbtn" href="gifty-app-map.html">Open the zoomable map →</a><span class="muted" style="display:block;margin-top:.6rem">Every flow at full resolution: zoom into any screen.</span></p>
+<p>I like to work from one unified view of the experience. Every flow sits on a single page: the MVP columns (Send, Status emails, Receive, Menu items) and a post-MVP column, each flow shown at mobile, tablet and desktop widths in its own row. Frames carry dates in their names, so the page shows how the design changed over time. Tweaks and experiments, including the "Your gifts" rework below, live in a separate band, so they never muddy the MVP.</p>
+<h2>How it started</h2>
+<p>I began working seriously with AI around April 2026. The product depends on specialist technical knowledge that my co-founders knew better than I did, so I used Claude to interpret it and to work directly with our developer, designing things I did not fully understand at the start. I could not have moved this fast without Claude, with ChatGPT alongside it.</p>
+<p><strong>The working stack:</strong> Claude connected to Figma for design, a shared knowledge base on Google Drive, the developer's code changes on GitHub, and team discussions in Slack.</p>
+<h2>The system</h2>
+<p>I connected Claude to those sources and built a shared knowledge base I call the Brain. Scheduled AI runs update it every morning and evening, and each run posts a digest of what changed, what is open, and where sources contradict each other. I wrote the standing rules it works by: surface contradictions, never call anything done until a person has confirmed it, and log your own mistakes.</p>
+<style>
+.sysd{margin:1.5rem 0;display:grid;grid-template-columns:1fr auto 1.15fr auto 1fr auto 1fr;gap:.6rem;align-items:center;font-family:Poppins,system-ui,sans-serif}
+.sysd .gl{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.2);border-radius:18px;-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 10px 30px rgba(0,0,0,.35);padding:.9rem 1rem}
+.sysd h4{margin:0 0 .15rem;font:600 .72rem/1.2 Poppins,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--y,#ffd23c)}
+.sysd p{margin:0;font-size:.85rem;line-height:1.4;color:var(--ink)}
+.sysd .src{display:grid;gap:.45rem}
+.sysd .src span{display:block;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);padding:.3rem .8rem;font-size:.85rem;font-weight:500;text-align:center}
+.sysd .ar{font-size:1.4rem;color:var(--y,#ffd23c);text-align:center;line-height:1}
+.sysd .brain{background:linear-gradient(180deg,rgba(255,210,60,.28),rgba(255,210,60,.10));border-color:rgba(255,210,60,.55)}
+.sysd .dg b{display:inline-block;margin:.35rem .3rem 0 0;padding:.15rem .6rem;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);font-size:.78rem;font-weight:600}
+@media (max-width:820px){.sysd{grid-template-columns:1fr}.sysd .ar{transform:rotate(90deg)}}
+</style>
+<div class="sysd" role="group" aria-label="How the AI system works: Slack, Drive, GitHub and Figma feed a shared knowledge base called the Brain, which produces a digest every morning and evening for the people who decide.">
+<div class="gl"><h4>Where work happens</h4><div class="src"><span>Slack</span><span>Google Drive</span><span>GitHub</span><span>Figma</span></div></div>
+<div class="ar" aria-hidden="true">→</div>
+<div class="gl brain"><h4>The Brain</h4><p>A shared knowledge base Claude keeps current, working to written rules: surface contradictions, log its own mistakes.</p></div>
+<div class="ar" aria-hidden="true">→</div>
+<div class="gl dg"><h4>Twice-daily digest</h4><p>What changed, what is open, where sources disagree.</p><b>Morning</b><b>Evening</b></div>
+<div class="ar" aria-hidden="true">→</div>
+<div class="gl"><h4>People who decide</h4><p>A person confirms before anything counts as done.</p></div>
+</div>
+<h2>What it caught</h2>
+<ul><li>Conflicting launch dates across an investor deck, a partner proposal and the founders’ notes, put in front of the founders to settle.</li>
+<li>Email designs that used a field the email system does not send, which would have stopped those emails going out.</li>
+<li>A data source whose terms did not allow business use, discovered before it reached customers.</li>
+<li>Deck claims that had gone stale or contradicted each other, found by comparing the deck against its source documents.</li></ul>
+<h2>When the AI was wrong</h2>
+<p>The Brain logs its own errors. In one case it reported a document as signed before the signature was made, and a founder acted on it. The fix was a rule, not a better prompt: any “done” claim needs a person to look. I also found that Claude cannot see who sent an emoji reaction, so a developer’s approval was invisible to it. Naming failure modes like these, and writing the control that goes with each, is most of the job.</p>
+<h2>Testing the AI system itself</h2>
+<p>When the sweeps had to move to a new Claude project, I did not cut over on faith. I ran new “shadow” sweeps beside the live ones, and had Claude build a third scheduled task that read both and sent me a daily scorecard comparing them. I set the bar in advance (“as good as or better on the things that matter,” not zero gaps), kept revising the prompts against the scorecard, and cut over morning first, then evening, with a checklist. It took weeks and cost real effort, which is part of the lesson: scheduled tasks cannot simply be moved, and retyped prompts can drift silently.</p>
+<h2>Working across models</h2>
+<p>For divergent thinking I use a second model. In one structured exercise Claude wrote the brief, ChatGPT generated options from that curated brief (it never had direct access to our data), and Claude pooled, de-duplicated and screened the results into a shared rating tool where scores stayed hidden until both founders had voted. It ran over several rounds, and I built it so either founder could drive it.</p>
+<h2>A walkable example: redesigning the “Your gifts” screen</h2>
+<p>The dashboard had become unwieldy: a button with a shadow on a row with a shadow on a panel with a shadow, and a Recover button that stretched neighbouring cards.</p>
+<ol class="steps">
+<li><b>Frame the problem.</b>I wrote down what hurt, from stacked shadows to cards that grew unevenly on larger screens.</li>
+<li><b>Divergent options.</b>Claude sketched four directions on a design canvas (ledger, needs-you-first grouping, journey timelines, a gift shelf).</li>
+<li><b>Bring in stakeholder feedback.</b>I asked Claude to find my cofounder’s comments from that day’s call in the Brain, then merged feedback and directions into two layouts.</li>
+<li><b>Bring in outside evidence.</b>I used Mobbin to study how finance apps lead with one number, use stat tiles as filters and group by status, and folded that into the next option, noting which ideas did not apply.</li>
+<li><b>Map every state.</b>I had Claude lay out all 15 states a gift can be in, each with its own three-step timeline, grouped by what the sender should do.</li>
+<li><b>Critique the output.</b>I called the result “a little sterile” and spotted that four different signals all said “needs you,” so we cut to two.</li>
+<li><b>Push further.</b>I asked for a more playful card version, then an interactive hero timeline you can zoom from all time down to a single gift, with pulses showing pass-on impact, and finally a hero you can shrink from an iPad-style corner.</li>
+<li><b>Be honest about gaps.</b>All data in the prototypes is invented, and the pass-on idea needs the developer to confirm it can be recorded before it becomes a promise.</li></ol>
+<p><a class="btn" href="gifty-your-gifts.html" target="_blank" rel="noopener">Open the interactive prototype →</a><span class="muted" style="display:block;margin-top:.6rem">The final direction: a zoomable hero graph over a list of every gift, with sample data.</span></p>
+<iframe class="proto" src="gifty-your-gifts.html" title="Interactive prototype of the Your gifts dashboard (sample data)" loading="lazy" style="width:100%;height:640px;border:1px solid var(--line);border-radius:14px;background:#FFD000"></iframe>
+<h2>The service blueprint</h2>
+<p>I mapped the whole send-to-claim experience as a service blueprint, so every customer step connects to the screens, emails, systems and people behind it. Each of the nine steps has lanes for what the customer sees, where an AI helper could act, where a person must take over, what runs backstage, and the known fail points. Tool-to-human handoffs are explicit: a payment that arrives but does not fund a gift, a bounced email, a sign-in lockout or a stuck claim each route to a named person, never to the AI. I also defined an escalation ladder and a one-page charter for six AI helpers, saying what each may do, never do, and when it hands off.</p>
+<div class="scrollx"><table class="bp"><thead><tr><th>Step</th><th>Customer</th><th>AI touchpoint (proposed)</th><th>Human handoff</th></tr></thead><tbody>
+<tr><td>1–3</td><td>Choose a gift, say who it is for, personalise it</td><td>Copy guard checks messages against banned claims</td><td>None</td></tr>
+<tr><td>4–5</td><td>Sign in, fund, send or share</td><td>Answers “where is my payment?” from live state, read-only</td><td>Payment arrived but gift not funded; email bounce</td></tr>
+<tr><td>6–7</td><td>Recipient previews and opens</td><td>Plain-language help on what the gift is and how to sign in</td><td>Lockout or wrong person bound: person only</td></tr>
+<tr><td>8–9</td><td>Wait, learn, claim</td><td>Explains fees on withdrawal</td><td>Stuck claim or missing withdrawal: person only</td></tr></tbody></table></div>
+<h2>Also in this work</h2>
+<ul><li>Heuristic usability scan across every screen and size (Nielsen heuristics plus accessibility): 199 issues logged and triaged by severity.</li>
+<li>A GDPR readiness review across the same screens, which produced 28 findings and questions for counsel. It is a readiness exercise, not a compliance sign-off.</li>
+<li>Design-to-code handoffs: turning Figma email designs into working email templates, and turning developer calls into traceable design changes.</li>
+<li>Motion and imagery exploration with AI image and video tools, with my own review and corrections at each round.</li></ul>
+<h2>Operational change and measures</h2>
+<p>The point of the system is operational: fewer things fall between people. What I can state today, from the work itself:</p>
+<ul><li><strong>Cadence:</strong> shared knowledge refreshed twice a day by scheduled AI runs, with a digest of what changed and what conflicts, for a team spread across time zones ten to eleven hours apart.</li>
+<li><strong>Coverage:</strong> a nine-step service blueprint, 15 mapped gift states, and a charter for six AI helpers with explicit handoffs to named people.</li>
+<li><strong>Quality gates:</strong> 199 usability issues and 28 GDPR-readiness findings logged and triaged before launch, and a shadow-tested cutover with a pre-set quality bar.</li>
+<li><strong>Prevented problems:</strong> conflicting dates, an unsupported email field and a data source with disallowed terms, each caught before reaching customers.</li></ul>
+<p><strong>The real measure:</strong> pace and depth. The product demands fast-moving, deeply technical decisions, and with a developer who is himself an expert and a power user of Claude, I could not have kept up without this system. I have not counted hours saved, and I would rather say so than invent a number.</p>
+<h2>What I would do differently</h2>
+<p>I would start the scorecard before the first shadow run, keep a prompt’s full text under version control rather than retyping it, and add real customer evidence as soon as there is any, because the Brain can only be as good as the sources it reads.</p>
+<p><a class="btn" href="https://michaelwmitchell.github.io/gifty-prototypes/">See the prototypes</a> &nbsp; <a href="../index.html">← All work</a></p>
 </article>
 <footer class="site"><div><a href="https://www.linkedin.com/in/michaelwmitchell/">LinkedIn</a><a href="https://www.behance.net/michaelmitchell">Behance</a><a href="mailto:michael@michaelwmitchell.com">Email</a></div><div>© 1999–2026 Michael W. Mitchell</div></footer>
-</div></body></html>
+</div><style>
+#mapov{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.86);display:flex;align-items:center;justify-content:center;padding:2vh 2vw}
+#mapov[hidden]{display:none}
+#mapov .mf{position:relative;width:100%;max-width:1500px;height:100%;background:var(--bg);border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.2)}
+#mapov iframe{width:100%;height:100%;border:0;display:block}
+#mapov .mx{position:absolute;top:.5rem;right:.6rem;z-index:2;min-width:44px;min-height:44px;border-radius:99px;border:1px solid rgba(255,255,255,.35);background:rgba(20,20,28,.85);color:#fff;font:600 .9rem system-ui,sans-serif;padding:0 .9rem;cursor:pointer}
+</style>
+<div id="mapov" role="dialog" aria-modal="true" aria-label="Zoomable Gifty app map" hidden><div class="mf"><button class="mx" type="button" aria-label="Close map">Close ✕</button><iframe title="Zoomable Gifty app map" data-src="gifty-app-map.html?embed=1"></iframe></div></div>
+<script>(function(){var ov=document.getElementById('mapov'),fr=ov.querySelector('iframe'),last=null;
+function open(){last=document.activeElement;if(!fr.src||fr.src==='about:blank'||!fr.getAttribute('src'))fr.src=fr.dataset.src;ov.hidden=false;document.body.style.overflow='hidden';ov.querySelector('.mx').focus()}
+function close(){ov.hidden=true;document.body.style.overflow='';if(last)last.focus()}
+var img=document.getElementById('mapimg'),btn=document.getElementById('mapbtn');
+img.addEventListener('click',open);img.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
+btn.addEventListener('click',function(e){e.preventDefault();open()});
+ov.querySelector('.mx').addEventListener('click',close);
+ov.addEventListener('click',function(e){if(e.target===ov)close()});
+document.addEventListener('keydown',function(e){if(!ov.hidden&&e.key==='Escape')close()});
+addEventListener('message',function(e){if(e.source===fr.contentWindow&&e.data==='gifty-map-close')close()});
+})()</script>
+<script src="../lightbox.js" defer></script></body></html>
