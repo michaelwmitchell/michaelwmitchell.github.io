@@ -1,25 +1,155 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Michael W. Mitchell · UX design strategist, AI-forward</title><meta name="claude:search" content="Personal portfolio website for a design strategist and product designer. Visitors browse featured case studies, an archive of earlier work and an about page. Clean white editorial layout with serif headings and blue accents."><meta name="description" content="Design strategist and product designer. Fractional CDO at Gifty. Ex-Intuit Futures, Fjord, IBM. PhD in human factors.">
-<meta property="og:title" content="Michael W. Mitchell · Design strategist who builds with AI"><meta property="og:description" content="Design strategist and product designer. Fractional CDO at Gifty. Ex-Intuit Futures, Fjord, IBM. PhD in human factors.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
-<body><div class="wrap">
-<header class="site"><a class="name" href="index.html">Michael W. Mitchell</a>
-<nav><a href="index.html" aria-current=page>Work</a><a href="archive.html">Archive</a><a href="about.html">About</a><a href="mailto:michael@michaelwmitchell.com">Contact</a></nav></header>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Michael W. Mitchell · Design strategist, service designer, AI-forward</title>
+<meta name="description" content="Design strategist and service designer: service blueprints, journey maps and the handoffs between people and tools. PhD in human factors, 25+ years of design, three-time founder.">
+<style>
+@font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(fonts/Poppins-Regular.ttf)}
+@font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(fonts/Poppins-Medium.ttf)}
+@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(fonts/Poppins-SemiBold.ttf)}
+@font-face{font-family:Poppins;font-weight:700;font-display:swap;src:url(fonts/Poppins-Bold.ttf)}
+@font-face{font-family:Poppins;font-weight:800;font-display:swap;src:url(fonts/Poppins-ExtraBold.ttf)}
+:root{color-scheme:dark;--bg:#0b0b0f;--ink:#f5f5f7;--mute:#b9b9c4;--y:#ffd23c;--ink-on-y:#15130b;
+ --glass:rgba(255,255,255,.07);--glass-strong:rgba(255,255,255,.12);--edge:rgba(255,255,255,.22);--edge-soft:rgba(255,255,255,.10);
+ --r:24px;--r-pill:999px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:400 17px/1.6 Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:
+ radial-gradient(900px 520px at 10% -5%,rgba(255,210,60,.22),transparent 60%),
+ radial-gradient(820px 620px at 96% 8%,rgba(90,110,255,.24),transparent 60%),
+ radial-gradient(900px 700px at 58% 108%,rgba(255,90,140,.16),transparent 60%)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px;border-radius:12px}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:#000;padding:.6rem 1rem;border-radius:12px;z-index:100}.skip:focus{left:12px}
 
-<section class="hero"><p class="eyebrow">Design strategist · Product designer · AI-forward</p>
-<h1 class="name">Michael W. Mitchell</h1>
-<p class="tag1">I design for what’s coming, then make it&nbsp;real.</p>
-<p>25+ years and a PhD in human factors. Today I’m fractional Chief Design Officer at Gifty, designing and shipping an AI-first product with Claude as my primary tool. Before that, I led emerging-tech design at Intuit Futures.</p>
-<p class="cta"><a class="btn" href="#work">See my work</a> <a href="mailto:michael@michaelwmitchell.com">Get in touch</a></p></section>
-<h2 class="sec" id="work">Selected work</h2>
-<div class="grid">
-<a class="card lead" href="work/gifty.html"><p class="meta">Gifty · 2025–now</p><h2>Becoming an AI-forward designer</h2><p>How a two-person founding team grew up AI-first: a shared knowledge base, twice-daily AI sweeps, and Figma revisions that cite their sources.</p></a>
-<a class="card" href="work/intuit-auto-payroll.html"><div class="thumb"><img src="img/intuit-design-for-delight-auto-payroll-journey/01.webp" alt=""></div><p class="meta">Intuit</p><h2>Auto Payroll</h2><p>Using Design for Delight to find, frame and ship a new QuickBooks Payroll feature I co-led.</p></a>
-<a class="card" href="work/networked-insights.html"><div class="thumb"><img src="img/networked-insights-visual-listening-concept/01.webp" alt=""></div><p class="meta">Networked Insights · Co-founder, CXO</p><h2>Visualizing conversation</h2><p>Early AI/ML social listening: SocialSense and a Gapminder-inspired visual listening concept.</p></a>
-<a class="card" href="work/intuit-ai-onboarding.html"><p class="meta">Intuit Futures</p><h2>AI-assisted onboarding <span class="tag">Speculative provocation</span></h2><p>What if a small business could upload a few spreadsheets and see value in minutes, not 27 screens?</p></a>
+/* glass material: blur + saturate, a lit top edge, a soft inner highlight and depth */
+.glass{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.05));
+ -webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);
+ border:1px solid var(--edge-soft);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.04),0 10px 30px rgba(0,0,0,.35)}
+
+/* top bar with a floating pill nav, like the Liquid Glass docs */
+.top{position:sticky;top:0;z-index:30;border-bottom:1px solid var(--edge-soft);background:rgba(11,11,15,.55);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}
+.top .in{max-width:1320px;margin:0 auto;padding:10px 20px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px}
+.brand{font-weight:600;font-size:15px;text-decoration:none;letter-spacing:-.01em}
+.pill{justify-self:center;display:flex;gap:4px;padding:4px;border-radius:var(--r-pill)}
+.pill a{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:var(--r-pill);text-decoration:none;font-weight:500;font-size:14px;color:var(--mute);transition:background .2s,color .2s}
+.pill a:hover{color:var(--ink);background:rgba(255,255,255,.08)}
+.pill a[aria-current=true]{color:var(--ink);background:rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.mail{justify-self:end;font-size:14px;color:var(--mute);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}.mail:hover{color:var(--ink)}
+
+/* sidebar + content, like the docs structure */
+.shell{max-width:1320px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px}
+.side{padding-top:40px}
+.side .sticky{position:sticky;top:92px;font-size:14px}
+.side h2{font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
+.side ul{list-style:none;margin:0 0 28px;padding:0}
+.side a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:14px;text-decoration:none}
+.side a:hover{background:rgba(255,255,255,.09)}
+.side ul.proj a{flex-direction:column;align-items:flex-start;justify-content:center;gap:0;padding:8px 12px;line-height:1.3}
+.side .co{font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.side .pt{font-size:14.5px;font-weight:500;color:var(--ink)}
+main{padding-bottom:96px;min-width:0}
+.eyebrow{margin:48px 0 12px;font-weight:500;font-size:14px;color:var(--y)}
+h1{margin:0;font-weight:800;font-size:clamp(2.6rem,7vw,5rem);line-height:1.02;letter-spacing:-.03em}
+.tag{margin:20px 0 0;max-width:28ch;font-weight:600;font-size:clamp(1.4rem,3vw,2rem);line-height:1.25}
+.lead{margin:20px 0 0;max-width:62ch;color:var(--mute)}
+.now{margin:8px 0 0;font-size:15px;color:var(--mute)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:var(--r-pill);font-weight:600;font-size:15px;text-decoration:none;transition:transform .15s ease,filter .15s}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:linear-gradient(180deg,#ffe07a,#ffd23c 60%,#f2c022);color:var(--ink-on-y);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 8px 22px rgba(255,210,60,.28)}
+.btn.primary:hover{filter:brightness(1.05)}
+.btn.sec{color:var(--ink)}
+h2.sec{margin:64px 0 20px;font-size:1.6rem;font-weight:700;letter-spacing:-.02em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{display:flex;flex-direction:column;gap:10px;padding:24px;border-radius:var(--r);text-decoration:none;color:var(--ink);transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:var(--edge)}
+.card.lead-card{grid-column:1/-1}
+.card .meta{margin:0;font-size:12.5px;color:var(--mute)}
+.card h3{margin:0;font-weight:700;font-size:1.3rem;line-height:1.25;letter-spacing:-.01em}
+.card.lead-card h3{font-size:clamp(1.5rem,3vw,2.1rem)}
+.card p.body{margin:0;max-width:70ch;font-size:15.5px;color:var(--mute)}
+.card img{display:block;width:100%;height:auto;margin-top:6px;border-radius:16px;border:1px solid var(--edge-soft)}
+.chip{display:inline-block;margin-left:8px;vertical-align:middle;font-size:12px;font-weight:600;padding:2px 10px;border-radius:var(--r-pill);background:rgba(255,210,60,.18);color:var(--y);border:1px solid rgba(255,210,60,.45)}
+section.page{padding-top:72px}
+section.page h2{margin:0 0 10px;font-size:1.6rem;font-weight:700;letter-spacing:-.02em}
+section.page p{max-width:66ch;color:var(--mute)}
+section.page h3{margin:32px 0 4px;font-size:1.15rem;font-weight:600;letter-spacing:-.01em}
+section.page p.abl{font-size:19px;color:var(--ink)}
+section.page p.focus{margin-top:28px;font-size:15px}section.page p.focus b{color:var(--ink);margin-right:.5rem}
+.more{margin:28px 0 0}
+footer{margin-top:40px;font-size:14px;color:var(--mute)}
+@media (max-width:1023px){.shell{grid-template-columns:minmax(0,1fr)}.side{display:none}}
+@media (max-width:700px){.top .in{grid-template-columns:1fr auto}.mail{display:none}.pill a{padding:0 12px}.grid{grid-template-columns:minmax(0,1fr)}.brand{font-size:14px}}
+
+/* Apple HIG accommodations: respect the person's settings */
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media (prefers-reduced-transparency:reduce){
+ .glass,.top{background:#1b1b22;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;border-color:#3a3a46}
+ body::before{display:none}}
+@media (prefers-contrast:more){:root{--mute:#d6d6df;--edge-soft:rgba(255,255,255,.5)}.glass{background:#1b1b22}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass,.top{background:#1b1b22}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in">
+ <a class="brand" href="#work">Michael W. Mitchell</a>
+ <nav class="pill glass" aria-label="Primary"><a href="#work" aria-current="true">Work</a><a href="#about">About</a><a href="archive.html">Archive</a><a href="#contact">Contact</a></nav>
+ <a class="mail" href="mailto:michael@michaelwmitchell.com">Email</a>
+</div></header>
+
+<div class="shell">
+ <aside class="side" aria-label="Selected work"><div class="sticky">
+  <h2>Selected work</h2>
+  <ul class="proj"><li><a href="work/gifty.html"><span class="co">Gifty</span><span class="pt">AI operating system</span></a></li><li><a href="work/macys-customer-and-sales-associate-journey-map.html"><span class="co">Macy’s</span><span class="pt">Journey map</span></a></li><li><a href="work/intuit-auto-payroll.html"><span class="co">Intuit</span><span class="pt">Auto Payroll</span></a></li><li><a href="work/intuit-ai-onboarding.html"><span class="co">Intuit</span><span class="pt">AI-assisted onboarding</span></a></li><li><a class="all" href="archive.html"><span class="co">Archive</span><span class="pt">All earlier projects</span></a></li></ul>
+  <h2>Elsewhere</h2>
+  <ul><li><a href="https://www.linkedin.com/in/michaelwmitchell/">LinkedIn</a></li><li><a href="https://www.behance.net/michaelmitchell">Behance</a></li></ul>
+ </div></aside>
+
+ <main id="main">
+  <section id="work">
+   <p class="eyebrow">Service designer · Systems thinker · AI-forward</p>
+   <h1>Michael W. Mitchell</h1>
+   <p class="tag">I map complex, multi-team services, then make them work.</p>
+   <p class="lead">Service blueprints, journey maps and the handoffs between people and tools. PhD in human factors, 25+ years of design, three-time founder, and AI-first in how I work every day.</p>
+   <p class="now">Currently wrapping up fractional CDO work at Gifty, and open to contract service design roles.</p>
+   <div class="actions"><a class="btn primary" href="mailto:michael@michaelwmitchell.com">Get in touch</a><a class="btn sec glass" href="work/gifty.html">Read the Gifty case study</a></div>
+
+   <h2 class="sec">Selected work</h2>
+   <div class="grid">
+    <a id="gifty" class="card glass lead-card" href="work/gifty.html"><p class="meta">Featured · Gifty · 2025–now</p><h3>Running a company’s operating system with AI</h3><p class="body">A service blueprint with explicit tool-to-human handoffs, a shared AI knowledge base with twice-daily digests, a shadow-tested migration, and an interactive redesign walkthrough, for a three-person, cross-timezone team.</p><img src="img/home/gifty.webp" width="1800" height="969" alt="AI drafts the service. People own what it promises. A cycle of five areas around one living service blueprint"></a>
+    <a id="macys" class="card glass" href="work/macys-customer-and-sales-associate-journey-map.html"><p class="meta">Macy’s · Journey map</p><h3>Customer and sales associate journey map</h3><p class="body">Two journeys side by side, and the tool handoffs that make a sales associate’s day harder than it needs to be.</p><img src="img/home/macys.webp" width="1400" height="906" alt="" loading="lazy"></a>
+    <a id="payroll" class="card glass" href="work/intuit-auto-payroll.html"><p class="meta">Intuit · Discovery to ship</p><h3>Auto Payroll</h3><p class="body">Twelve follow-me-home sessions, synthesized pain themes and a zero-touch feature, plus the migration of 260K customers across accountants, clients and small businesses.</p><img src="img/home/payroll.webp" width="1600" height="897" alt="Auto Payroll: two phone screens showing the turn-on and confirmation states" loading="lazy"></a>
+    <a id="onboarding" class="card glass" href="work/intuit-ai-onboarding.html"><p class="meta">Intuit Futures · Hackathon winner</p><h3>AI-assisted onboarding <span class="chip">Provocation</span></h3><p class="body">A small-business onboarding journey rethought: upload a few spreadsheets, see value in minutes, not 27 screens.</p><img src="img/home/onboarding.webp" width="1600" height="1035" alt="Placeholder image of a business overview dashboard" loading="lazy"></a>
+   </div>
+   <p class="more"><a class="btn sec glass" href="archive.html">See all earlier projects →</a></p>
+  </section>
+
+  <section id="about" class="page"><h2>About</h2>
+   <p class="abl">I design for what’s coming, then make it real. I’m a design strategist and human factors engineer (PhD) with 25+ years of experience, a three-time startup co-founder and an inventor on five U.S. patents. I’m drawn to complex systems where people, tools and technology have to work together, and to making them simple, so people’s increasingly fragmented digital lives hold together.</p>
+   <h3>The path so far</h3>
+   <p>I started in psychology and human factors, then brought that into usability and interface design at IBM and eBusiness strategy at Scient during the early web years. I co-founded my first startup, fatbubble, in 2000, and later Networked Insights, where I led design of an early AI/ML social listening platform that Fast Company named one of the world’s 50 most innovative companies in 2012.</p>
+   <p>From there I worked as a consultant and in agencies across mobile payments, retail, finance, navigation and enterprise collaboration, at Fjord, Eleven and my own practice. At Macy’s I spent four years helping build the Store Domain UX group, rethinking the in-store experience for customers and sales associates. At Intuit I spent six and a half years, first on QuickBooks Payroll (including the first version of Auto Payroll) and then in Intuit Futures, designing provocations for emerging technology such as digital identity and AI-assisted experiences.</p>
+   <p>Today I’m co-founder and fractional Chief Design Officer at Gifty, a gifting startup, where I design the product and the service. I also built the AI operating system that keeps our small, cross-timezone team aligned: a shared knowledge base, scheduled AI sweeps, written guardrails and a service blueprint.</p>
+   <h3>How I work</h3>
+   <p>I like to see the whole experience at once, frontstage and backstage, so a team shares one picture instead of many. I work close to the people doing the work, on store floors, in customers’ homes and in the daily conversation with engineers, and I’m an Intuit-certified Innovation Catalyst who facilitates design thinking.</p>
+   <p>I work AI-first every day, with Claude and ChatGPT, to mine information, scaffold deliverables and automate manual design work. My rule is the one on my Gifty case study: AI drafts, and people own what the service promises.</p>
+   <h3>What’s next</h3>
+   <p>I’m transitioning from fractional CDO work toward service design and journey mapping roles, contract first and full-time welcome, and I’m open to fractional design leadership with interesting startups. Remote preferred; Santa Cruz based, and open to hybrid in the South Bay or San Francisco.</p>
+   <p class="focus"><b>Focus areas</b> Service design and journey mapping · Systems thinking · Human–AI interaction · AI-forward design operations · Digital identity and personal AI · Design systems · Design thinking facilitation</p>
+  </section>
+  <section id="contact" class="page"><h2>Contact</h2><p><a class="btn primary" href="mailto:michael@michaelwmitchell.com">michael@michaelwmitchell.com</a></p><footer>© 1999–2026 Michael W. Mitchell · Style variant F, CSS-only glass</footer></section>
+ </main>
 </div>
-<p class="more"><a class="btn" href="archive.html">See all 26 earlier projects →</a></p>
-
-<footer class="site"><div><a href="https://www.linkedin.com/in/michaelwmitchell/">LinkedIn</a><a href="https://www.behance.net/michaelmitchell">Behance</a><a href="mailto:michael@michaelwmitchell.com">Email</a></div><div>© 1999–2026 Michael W. Mitchell</div></footer>
-</div></body></html>
+<script>
+(function(){var links=[].slice.call(document.querySelectorAll('.pill a'));var ids=['work','about','contact'];
+ if(!('IntersectionObserver' in window))return;
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.setAttribute('aria-current',String(a.getAttribute('href')==='#'+e.target.id))})}})},{rootMargin:'-40% 0px -55% 0px'});
+ ids.forEach(function(i){var el=document.getElementById(i);if(el)io.observe(el)});})();
+</script>
+</body></html>

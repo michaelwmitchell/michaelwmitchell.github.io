@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gifty app map · zoomable · Michael W. Mitchell</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+.mapwrap{margin:1rem 0 2rem}
+.mapbar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:0 0 .75rem}
+.mapchip{font:500 .85rem "Inter",system-ui,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:.4rem .8rem;cursor:pointer;min-height:2.25rem}
+.mapchip:hover,.mapchip:focus-visible{border-color:var(--ink)}
+.mapbar .sp{flex:1}
+.mapbtn{width:2.5rem;height:2.5rem;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 1.3rem/1 "Inter",system-ui,sans-serif;cursor:pointer}.mapchip:hover,.mapbtn:hover{border-color:var(--ink)}.mapbtn{display:inline-flex;align-items:center;justify-content:center;padding:0}
+.viewer{position:relative;height:min(68vh,700px);min-height:340px;background:#1b1b1d;border-radius:14px;overflow:hidden;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
+.viewer.drag{cursor:grabbing}
+.stage{position:absolute;left:0;top:0;transform-origin:0 0}
+.stage img{position:absolute;display:block;-webkit-user-drag:none;max-width:none}
+.stage img.base{left:0;top:0;width:100%;height:100%}
+.hint{color:var(--muted);font-size:.85rem;margin:.5rem 0 0}
+@media (prefers-reduced-motion:reduce){.stage{transition:none!important}}
+</style></head><body><div class="wrap">
+<header class="site"><a class="name" href="../index.html">Michael W. Mitchell</a><nav><a href="../index.html">Work</a><a href="../archive.html">Archive</a><a href="../about.html">About</a><a href="mailto:michael@michaelwmitchell.com">Contact</a></nav></header>
+<article class="wide"><p class="eyebrow"><a href="gifty.html">← Gifty</a></p><h1 style="font:600 2rem/1.15 'Spectral',Georgia,serif;margin:.25rem 0 .5rem">The whole Gifty experience, on one page</h1>
+<p>Every flow at mobile, tablet and desktop, with dated frames and experiments kept apart from the MVP. Zoom all the way into any screen.</p>
+<div class="mapwrap"><div class="mapbar" role="toolbar" aria-label="Map controls"><button class="mapchip" data-k="all" data-x="0" data-y="0" data-w="1" data-h="1">Whole map</button><button class="mapchip" data-k="send-mobile" data-x="0.07197" data-y="0.16670" data-w="0.07661" data-h="0.13087">Send · Mobile</button><button class="mapchip" data-k="receive-mobile" data-x="0.40389" data-y="0.16582" data-w="0.08015" data-h="0.06607">Receive · Mobile</button><button class="mapchip" data-k="status-emails" data-x="0.26305" data-y="0.16670" data-w="0.04914" data-h="0.02333">Status emails</button><button class="mapchip" data-k="menu-mobile" data-x="0.73877" data-y="0.16670" data-w="0.04549" data-h="0.03567">Menu · Mobile</button><button class="mapchip" data-k="send-tablet" data-x="0.07197" data-y="0.36656" data-w="0.16560" data-h="0.08655">Send · Tablet</button><button class="mapchip" data-k="receive-tablet" data-x="0.40446" data-y="0.36655" data-w="0.16595" data-h="0.06423">Receive · Tablet</button><button class="mapchip" data-k="send-desktop" data-x="0.07197" data-y="0.57526" data-w="0.24927" data-h="0.08747">Send · Desktop</button><button class="mapchip" data-k="receive-desktop" data-x="0.40446" data-y="0.57503" data-w="0.24997" data-h="0.06275">Receive · Desktop</button><span class="sp"></span><button class="mapbtn" id="zo" aria-label="Zoom out">−</button><button class="mapbtn" id="zi" aria-label="Zoom in">+</button></div>
+<div class="viewer" id="vw" tabindex="0" aria-label="Zoomable map of the Gifty app. Use plus and minus to zoom and arrow keys to pan."><div class="stage" id="st"><img class="base" src="../img/gifty-app-map/detail/overview.jpg" alt="Overview of the Gifty app map: Send, Status emails, Receive and Menu flows at three breakpoints, with a Post-MVP column and a tweaks and experiments band below" decoding="async"><img class="layer" data-k="send-mobile" src="../img/gifty-app-map/detail/send-mobile.jpg" alt="" decoding="async" style="left:7.1967%;top:16.6700%;width:7.6612%;height:13.0871%"><img class="layer" data-k="receive-mobile" src="../img/gifty-app-map/detail/receive-mobile.jpg" alt="" decoding="async" style="left:40.3889%;top:16.5815%;width:8.0147%;height:6.6066%"><img class="layer" data-k="status-emails" src="../img/gifty-app-map/detail/status-emails.jpg" alt="" decoding="async" style="left:26.3051%;top:16.6700%;width:4.9141%;height:2.3332%"><img class="layer" data-k="menu-mobile" src="../img/gifty-app-map/detail/menu-mobile.jpg" alt="" decoding="async" style="left:73.8767%;top:16.6700%;width:4.5488%;height:3.5668%"><img class="layer" data-k="send-tablet" src="../img/gifty-app-map/detail/send-tablet.jpg" alt="" decoding="async" style="left:7.1967%;top:36.6561%;width:16.5600%;height:8.6555%"><img class="layer" data-k="receive-tablet" src="../img/gifty-app-map/detail/receive-tablet.jpg" alt="" decoding="async" style="left:40.4458%;top:36.6547%;width:16.5948%;height:6.4229%"><img class="layer" data-k="send-desktop" src="../img/gifty-app-map/detail/send-desktop.jpg" alt="" decoding="async" style="left:7.1967%;top:57.5258%;width:24.9269%;height:8.7467%"><img class="layer" data-k="receive-desktop" src="../img/gifty-app-map/detail/receive-desktop.jpg" alt="" decoding="async" style="left:40.4458%;top:57.5030%;width:24.9965%;height:6.2754%"></div></div>
+<p class="hint">Scroll, pinch or double-click to zoom. Drag to move. The buttons above jump to a flow.</p></div></article></div>
+<script>
+(function(){
+var vw=document.getElementById('vw'),st=document.getElementById('st'),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var AR=229952/74577,SW=1600,SH=SW/AR,s=1,tx=0,ty=0,minS=.2,maxS=60;
+st.style.width=SW+'px';st.style.height=SH+'px';
+function apply(){st.style.transform='translate('+tx+'px,'+ty+'px) scale('+s+')'}
+function clamp(){var w=vw.clientWidth,h=vw.clientHeight,sw=SW*s,sh=SH*s;
+ tx=sw<=w?(w-sw)/2:Math.min(60,Math.max(w-sw-60,tx));ty=sh<=h?(h-sh)/2:Math.min(60,Math.max(h-sh-60,ty))}
+function fit(x,y,w,h,anim){var cw=vw.clientWidth,ch=vw.clientHeight,bw=w*SW,bh=h*SH,pad=.92;
+ s=Math.min(cw*pad/bw,ch*pad/bh);tx=cw/2-(x+w/2)*SW*s;ty=ch/2-(y+h/2)*SH*s;
+ st.style.transition=(anim&&!RM)?'transform .45s cubic-bezier(.2,.7,.2,1)':'none';apply();}
+function zoomAt(f,cx,cy){var ns=Math.min(maxS,Math.max(minS,s*f));f=ns/s;tx=cx-(cx-tx)*f;ty=cy-(cy-ty)*f;s=ns;st.style.transition='none';clamp();apply()}
+vw.addEventListener('wheel',function(e){e.preventDefault();var r=vw.getBoundingClientRect();zoomAt(Math.exp(-e.deltaY*(e.ctrlKey?.01:.0015)),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+var P={},last=null,pd=0;
+vw.addEventListener('pointerdown',function(e){vw.setPointerCapture(e.pointerId);P[e.pointerId]=[e.clientX,e.clientY];vw.classList.add('drag');var k=Object.keys(P);if(k.length==2){var a=P[k[0]],b=P[k[1]];pd=Math.hypot(a[0]-b[0],a[1]-b[1])}});
+vw.addEventListener('pointermove',function(e){if(!P[e.pointerId])return;var k=Object.keys(P),o=P[e.pointerId];
+ if(k.length==1){tx+=e.clientX-o[0];ty+=e.clientY-o[1];P[e.pointerId]=[e.clientX,e.clientY];st.style.transition='none';clamp();apply()}
+ else if(k.length==2){P[e.pointerId]=[e.clientX,e.clientY];var a=P[k[0]],b=P[k[1]],d=Math.hypot(a[0]-b[0],a[1]-b[1]),r=vw.getBoundingClientRect();if(pd)zoomAt(d/pd,(a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top);pd=d}});
+function up(e){delete P[e.pointerId];pd=0;if(!Object.keys(P).length)vw.classList.remove('drag')}
+vw.addEventListener('pointerup',up);vw.addEventListener('pointercancel',up);
+vw.addEventListener('dblclick',function(e){var r=vw.getBoundingClientRect();st.style.transition=RM?'none':'transform .3s';zoomAt(e.shiftKey?.5:2.2,e.clientX-r.left,e.clientY-r.top)});
+function btn(f){zoomAt(f,vw.clientWidth/2,vw.clientHeight/2)}
+document.getElementById('zi').onclick=function(){btn(1.6)};document.getElementById('zo').onclick=function(){btn(1/1.6)};
+vw.addEventListener('keydown',function(e){var m={'+':1.4,'=':1.4,'-':1/1.4,'_':1/1.4};if(m[e.key]){btn(m[e.key]);e.preventDefault()}else if(e.key=='0'){fit(0,0,1,1,true)}else{var d={ArrowLeft:[60,0],ArrowRight:[-60,0],ArrowUp:[0,60],ArrowDown:[0,-60]}[e.key];if(d){tx+=d[0];ty+=d[1];clamp();apply();e.preventDefault()}}});
+[].forEach.call(document.querySelectorAll('.mapchip'),function(b){b.onclick=function(){fit(+b.dataset.x,+b.dataset.y,+b.dataset.w,+b.dataset.h,true);vw.focus({preventScroll:true})}});
+function init(){fit(0,0,1,1,false);minS=s*.8}
+init();(function(){var h=location.hash.slice(1),b=h&&document.querySelector('.mapchip[data-k="'+h+'"]');if(b)fit(+b.dataset.x,+b.dataset.y,+b.dataset.w,+b.dataset.h,false)})();addEventListener('resize',function(){clamp();apply()});
+})();
+</script></body></html>
