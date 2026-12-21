@@ -49,7 +49,6 @@
 <li>Deck claims that had gone stale or contradicted each other, found by comparing the deck against its source documents.</li></ul>
 <h2>When the AI was wrong</h2>
 <p>The Brain logs its own errors. In one case it reported a document as signed before the signature was made, and a founder acted on it. The fix was a rule, not a better prompt: any “done” claim needs a person to look. I also found that Claude cannot see who sent an emoji reaction, so a developer’s approval was invisible to it. Naming failure modes like these, and writing the control that goes with each, is most of the job.</p>
-<div class="ph-note"><b>Placeholder:</b> Confirm the signed-document story is OK to publish, and add the count of logged AI errors if you want to cite it.</div>
 <h2>Testing the AI system itself</h2>
 <p>When the sweeps had to move to a new Claude project, I did not cut over on faith. I ran new “shadow” sweeps beside the live ones, and had Claude build a third scheduled task that read both and sent me a daily scorecard comparing them. I set the bar in advance (“as good as or better on the things that matter,” not zero gaps), kept revising the prompts against the scorecard, and cut over morning first, then evening, with a checklist. It took weeks and cost real effort, which is part of the lesson: scheduled tasks cannot simply be moved, and retyped prompts can drift silently.</p>
 <h2>Working across models</h2>
