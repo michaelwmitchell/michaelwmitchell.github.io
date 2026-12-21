@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sample: personal AI assistant service blueprint · Michael W. Mitchell</title><meta name="description" content="A neutral, illustrative service blueprint for a personal AI assistant, mapping every handoff between people and agents.">
+<link rel="stylesheet" href="../style.css">
+<style>
+.bpwrap{overflow-x:auto;margin:1.5rem 0;border:1px solid var(--line);border-radius:12px}
+table.sbp{border-collapse:separate;border-spacing:0;min-width:64rem;width:100%;font-size:.84rem;line-height:1.45}
+table.sbp th,table.sbp td{padding:.6rem .7rem;vertical-align:top;text-align:left;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+table.sbp thead th{background:rgba(255,210,60,.14);color:var(--ink);font-weight:600;position:sticky;top:0}
+table.sbp th[scope=row]{width:8.5rem;background:rgba(255,255,255,.05);color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+table.sbp tr.vis td,table.sbp tr.vis th{border-top:2px dashed var(--y);}
+table.sbp tr.vis th{color:var(--y)}
+table.sbp td.pain{background:rgba(255,90,90,.08)}table.sbp td.opp{background:rgba(120,200,255,.08)}table.sbp td.qw{background:rgba(255,210,60,.10)}
+table.sbp ul{margin:0;padding-left:1rem}
+.tag{display:inline-block;font-size:.7rem;font-weight:600;border:1px solid currentColor;border-radius:99px;padding:0 .5rem;margin-right:.25rem;color:var(--y)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;margin:1rem 0}
+.cols>div{border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem;background:rgba(255,255,255,.04)}
+.cols h3{margin:0 0 .4rem;font-size:1rem}.cols p{margin:0;font-size:.92rem}
+.hf{display:inline-block;font-size:.7rem;font-weight:600;border-radius:6px;padding:0 .4rem;margin:0 .25rem .15rem 0;background:rgba(255,255,255,.1);white-space:nowrap}.hf.h2a{background:rgba(255,210,60,.22)}.hf.a2h{background:rgba(111,195,255,.22)}.hf.a2a{background:rgba(180,140,255,.24)}.hf.h2h{background:rgba(120,230,160,.2)}
+.legend{font-size:.85rem;color:var(--muted)}
+</style></head>
+<body><div class="wrap">
+<header class="site"><a class="name" href="../index.html">Michael W. Mitchell</a>
+<nav><a href="../index.html" aria-current=page>Work</a><a href="../archive.html">Archive</a><a href="../about.html">About</a><a href="mailto:michael@michaelwmitchell.com">Contact</a></nav></header>
+
+<article class="wide"><p class="eyebrow">Service design sample · Illustrative · Built with Claude</p>
+<h1>A personal AI assistant, blueprinted across people and agents</h1>
+<p class="lede">An assistant that acts on someone’s behalf is a service with two kinds of workers: people and agents. This sample maps the whole journey, and especially the handoffs: human to agent, agent to human, agent to agent, and human to human.</p>
+<div class="facts"><div><b>Format</b>Service blueprint, six phases, with a handoff lane</div><div><b>Subject</b>A generic personal AI assistant company (invented example)</div><div><b>Built with</b>Claude, with my framing and critique at every step</div><div><b>Data</b>None. No real company, product or user data</div></div>
+<p><strong>Read this first:</strong> this is an illustrative example, not a client engagement or a description of any real product. The steps, agents and failure modes are plausible patterns I invented to show the method. It contains no figures.</p>
+
+<h2>The service in one paragraph</h2>
+<p>A person gives an assistant access to parts of their life (calendar, inbox, files, accounts) and delegates tasks to it. Behind one friendly assistant sit several specialist agents, outside services, a trust and safety team, and human support staff. Sometimes the assistant must also deal with <em>other</em> people, and with <em>their</em> assistants. Whether the service feels trustworthy depends on how cleanly each handoff is designed: who holds the task, what they know, what they may do, and how it comes back.</p>
+
+<h2>Four kinds of handoff</h2>
+<div class="cols">
+<div><h3><span class="hf h2a">Human → agent</span></h3><p>A person delegates. The risk is an unclear request, or authority the person did not mean to give.</p></div>
+<div><h3><span class="hf a2h">Agent → human</span></h3><p>The agent asks, reports or escalates. The risk is asking too often, too late, or without enough context to decide.</p></div>
+<div><h3><span class="hf a2a">Agent ↔ agent</span></h3><p>The assistant calls specialists, or another person’s assistant. The risk is lost context and unclear authority between systems.</p></div>
+<div><h3><span class="hf h2h">Human ↔ human</span></h3><p>Support, trust and safety and the user’s own contacts. The risk is the person repeating themselves, or a human who cannot see what the agent did.</p></div>
+</div>
+
+<h2>The blueprint</h2>
+<p class="legend">Scroll sideways on small screens. The dashed line is the line of visibility. Colored tags mark the type of handoff in each phase.</p>
+<div class="bpwrap" role="region" aria-label="Service blueprint table, scrollable" tabindex="0"><table class="sbp">
+<thead><tr><th></th><th scope="col">1. Set up and grant access</th><th scope="col">2. Delegate a task</th><th scope="col">3. The agent works</th><th scope="col">4. Review and approve</th><th scope="col">5. Deal with other people</th><th scope="col">6. When it goes wrong</th></tr></thead>
+<tbody>
+<tr><th scope="row">User actions</th><td>Connects accounts, chooses what the assistant may see and do, sets preferences</td><td>Asks in plain language, by voice or text, often vaguely</td><td>Mostly waits, sometimes answers a question</td><td>Reads a summary, approves, edits or rejects</td><td>Receives replies from contacts, steps in on sensitive threads</td><td>Notices a mistake, undoes it, contacts support, restores trust</td></tr>
+<tr><th scope="row">Frontstage: the assistant</th><td>Explains in plain words what each permission means and shows a preview of what it would do</td><td>Restates the task, asks only the questions that change the outcome, confirms scope</td><td>Shows progress and what it is waiting on, never claims “done” early</td><td>Presents what it did and why, with sources, plus a one-tap undo</td><td>Writes or speaks as the user, clearly identified when it must be</td><td>Says what happened, what it already reversed, and who is now helping</td></tr>
+<tr class="vis"><th scope="row">Line of visibility</th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><th scope="row">Backstage: agents</th><td>Permissions agent turns choices into scoped, expiring access</td><td>Planner agent splits the task into steps and picks specialists</td><td>Specialist agents (scheduling, research, drafting, purchasing) act within scope; a checker agent reviews risky steps</td><td>Summary agent assembles an audit trail of every action and its source</td><td>Assistant negotiates with a contact’s assistant, or drafts for a human contact</td><td>Monitoring agent detects drift or error and freezes the affected capability</td></tr>
+<tr><th scope="row">Backstage: people</th><td>Trust and safety defines what can never be delegated</td><td>Conversation designers maintain the clarifying-question patterns</td><td>On-call engineer watches failure alerts</td><td>Reviewers sample approvals to catch rubber-stamping</td><td>Policy team sets rules for acting on someone’s behalf with third parties</td><td>Support, trust and safety and engineering own the incident</td></tr>
+<tr><th scope="row">Systems</th><td>Identity, consent store, connectors</td><td>Orchestration layer, memory</td><td>Tool APIs, sandbox, queue, rate limits</td><td>Audit log, notification service</td><td>Messaging, calendar, agent-to-agent protocol</td><td>Incident tooling, rollback, ticketing</td></tr>
+<tr><th scope="row">Handoffs</th><td><span class="hf h2a">Human → agent: grant</span><span class="hf a2h">Agent → human: confirm scope</span></td><td><span class="hf h2a">Human → agent: task</span><span class="hf a2a">Agent ↔ agent: plan to specialists</span></td><td><span class="hf a2a">Agent ↔ agent: step to step</span><span class="hf a2h">Agent → human: blocking question</span></td><td><span class="hf a2h">Agent → human: result</span><span class="hf h2a">Human → agent: correction</span></td><td><span class="hf a2a">Agent ↔ agent: across users</span><span class="hf h2h">Human ↔ human: contacts</span></td><td><span class="hf a2h">Agent → human: escalate</span><span class="hf h2h">Human ↔ human: support to engineering</span></td></tr>
+<tr><th scope="row">Failure modes</th><td class="pain"><ul><li>Permissions are granted that the person did not understand</li></ul></td><td class="pain"><ul><li>The agent guesses instead of asking</li><li>Scope creeps beyond the request</li></ul></td><td class="pain"><ul><li>Context is lost between specialists</li><li>A step silently fails, then is reported as done</li></ul></td><td class="pain"><ul><li>Approval fatigue: people approve without reading</li></ul></td><td class="pain"><ul><li>The other party does not know they are talking to an agent</li><li>Two assistants loop or deadlock</li></ul></td><td class="pain"><ul><li>Support cannot see what the agent did</li><li>The person must retell the story</li></ul></td></tr>
+<tr><th scope="row">Controls</th><td class="opp"><ul><li>Plain-language permission previews</li><li>Access that expires</li></ul></td><td class="opp"><ul><li>Restate before acting</li><li>Ask when the answer changes the outcome</li></ul></td><td class="opp"><ul><li>No “done” without evidence</li><li>Checker agent on irreversible steps</li></ul></td><td class="opp"><ul><li>Approve by exception, not everything</li><li>One-tap undo</li></ul></td><td class="opp"><ul><li>Disclose the agent where it matters</li><li>Hard limits on what it may commit to</li></ul></td><td class="opp"><ul><li>Full audit trail handed to the human</li><li>Fast freeze of a capability</li></ul></td></tr>
+<tr><th scope="row">Quick wins</th><td class="qw"><span class="tag">Days</span>Rewrite each permission as “it can… it cannot…”</td><td class="qw"><span class="tag">Days</span>Always restate the task before acting</td><td class="qw"><span class="tag">Weeks</span>Require a source or screenshot for every “done”</td><td class="qw"><span class="tag">Weeks</span>Group low-risk approvals; keep high-risk ones separate</td><td class="qw"><span class="tag">Days</span>Add a plain “sent by an assistant” line to outbound messages</td><td class="qw"><span class="tag">Weeks</span>Put the audit trail inside the support ticket</td></tr>
+</tbody></table></div>
+
+<h2>An autonomy ladder</h2>
+<p>A blueprint says where handoffs happen. An autonomy ladder says who holds the decision at each one. I design these explicitly, per capability, instead of one global “how autonomous is it” dial.</p>
+<ol class="steps">
+<li><b>Suggest.</b>The agent proposes; the person does it.</li>
+<li><b>Draft.</b>The agent prepares the action; the person approves each one.</li>
+<li><b>Act and tell.</b>The agent acts within tight limits and reports, with undo.</li>
+<li><b>Act quietly.</b>Only for reversible, low-stakes, well-understood tasks the person has chosen.</li>
+<li><b>Never.</b>A written list of things no agent does, whatever the person says in the moment.</li></ol>
+
+<h2>Memory, context and consent</h2>
+<div class="cols">
+<div><h3>What the assistant remembers</h3><p>Memory is a handoff across time. The person can see what is remembered, correct it, and delete it. A specialist agent receives only the slice of context its step needs.</p></div>
+<div><h3>Whose consent applies</h3><p>When the assistant acts with another person, that person’s expectations count too. Rules cover when an agent may speak for the user, what it must disclose, and what it may never commit to without the user.</p></div>
+<div><h3>Recovery and trust</h3><p>After an error the service shows what happened, reverses what it can, and routes to a named human. Trust is rebuilt by the repair, not the apology.</p></div>
+</div>
+
+<h2>Principles I would design around</h2>
+<ul><li><strong>Name who holds the task.</strong> At any moment, a person or a specific agent has it. “Nobody” is a defect.</li>
+<li><strong>Handoffs carry context.</strong> The receiver, human or agent, gets what was asked, what was done, and what is uncertain.</li>
+<li><strong>“Done” needs evidence.</strong> The assistant does not say a task is finished without something a person can check.</li>
+<li><strong>Escalate to a named person.</strong> Failures route to people, with the audit trail, never to another agent.</li>
+<li><strong>Log the agent’s own mistakes.</strong> An error log is part of the service, and the fix is usually a rule, not a better prompt.</li></ul>
+
+<h2>How AI made the work faster and better</h2>
+<ol class="steps">
+<li><b>Frame.</b>I wrote the scope, the four handoff types and the lanes. Claude challenged them, for example by asking who holds a task while an agent waits on another agent.</li>
+<li><b>First pass in minutes.</b>Claude produced a full draft blueprint to critique, instead of a blank canvas.</li>
+<li><b>Stress-test the handoffs.</b>I asked Claude to walk each handoff and list how it could fail, then kept only the failures I could tie to a lane and a control.</li>
+<li><b>Look for gaps.</b>Claude compared lanes: an agent with no human owner, a control with no system, a failure with no escalation path.</li>
+<li><b>Edit hard.</b>I cut generic AI-risk language and rewrote anything that was not observable or actionable.</li></ol>
+<p><strong>What stayed human:</strong> deciding where autonomy is earned, what is never delegated, and what is true.</p>
+<p><a class="btn" href="smb-onboarding-service-blueprint.html">The SMB onboarding sample</a> &nbsp; <a href="../index.html">← All work</a></p></article>
+<footer class="site"><div><a href="https://www.linkedin.com/in/michaelwmitchell/">LinkedIn</a><a href="https://www.behance.net/michaelmitchell">Behance</a><a href="mailto:michael@michaelwmitchell.com">Email</a></div><div>© 1999–2026 Michael W. Mitchell</div></footer>
+</div></body></html>
