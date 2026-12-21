@@ -3,7 +3,7 @@
    Keys: Esc close, arrows prev/next. Touch: swipe, double-tap or pinch to zoom, tap backdrop to close. */
 (function () {
   var sel = '.wrap figure img, .wrap img[data-full]';
-  var imgs = [].filter.call(document.querySelectorAll(sel), function (i) { return !i.closest('a'); });
+  var imgs = [].filter.call(document.querySelectorAll(sel), function (i) { return !i.closest('a') && !i.hasAttribute('data-nolb'); });
   if (!imgs.length) return;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var idx = 0, scale = 1, tx = 0, ty = 0, open = false, lastFocus = null;

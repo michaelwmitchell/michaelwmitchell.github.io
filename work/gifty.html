@@ -16,8 +16,8 @@
 <h2>The problem</h2>
 <p>Decisions were scattered across five tools and three time zones: Slack, calls, Drive, GitHub and Figma. Nobody could say which fact was current. A small team cannot afford status meetings, and an eleven-hour gap makes them impossible anyway.</p>
 <h2>One map of the whole experience</h2>
-<figure><img src="../img/gifty-app-map/app-map.webp" data-full="../img/gifty-app-map/app-map-full.webp" width="1600" height="572" loading="lazy" alt="A Figma page laying out every Gifty flow on one screen: MVP columns for Send, Status emails, Receive and Menu items, a Post-MVP column, each flow at mobile, tablet and desktop widths, and a Tweaks and experiments band below"><figcaption>My Figma page doubles as an app map. Click to zoom.</figcaption></figure>
-<p><a class="btn" href="gifty-app-map.html">Open the zoomable map →</a> <span class="muted">Every flow at full resolution: zoom into any screen.</span></p>
+<figure><img data-nolb="1" id="mapimg" role="button" tabindex="0" aria-label="Open the zoomable map" style="cursor:zoom-in" src="../img/gifty-app-map/app-map.webp" data-full="../img/gifty-app-map/app-map-full.webp" width="1600" height="572" loading="lazy" alt="A Figma page laying out every Gifty flow on one screen: MVP columns for Send, Status emails, Receive and Menu items, a Post-MVP column, each flow at mobile, tablet and desktop widths, and a Tweaks and experiments band below"><figcaption>My Figma page doubles as an app map. Click to open the zoomable map.</figcaption></figure>
+<p><a class="btn" id="mapbtn" href="gifty-app-map.html">Open the zoomable map →</a> <span class="muted">Every flow at full resolution: zoom into any screen.</span></p>
 <p>I like to work from one unified view of the experience. Every flow sits on a single page: the MVP columns (Send, Status emails, Receive, Menu items) and a post-MVP column, each flow shown at mobile, tablet and desktop widths in its own row. Frames carry dates in their names, so the page shows how the design changed over time. Tweaks and experiments, including the "Your gifts" rework below, live in a separate band, so they never muddy the MVP. <span class="ph-note">TO CONFIRM: showing the post-MVP corporate gifting column publicly, and that no frame in the zoomed image shows anything sensitive. Frame names are tiny; no protocol detail was visible at this size.</span></p>
 <h2>How it started</h2>
 <p>I began working seriously with AI around April 2026. <span class="ph-note">TO CONFIRM: month and year.</span> The product depends on specialist technical knowledge that my co-founders knew better than I did, so I used Claude to interpret it and to work directly with our developer, designing things I did not fully understand at the start. I could not have moved this fast without Claude, with ChatGPT alongside it. <span class="ph-note">Keep individual names and technical specifics off this page.</span></p>
@@ -78,4 +78,23 @@
 <p><a class="btn" href="https://michaelwmitchell.github.io/gifty-prototypes/">See the prototypes</a> &nbsp; <a href="../index.html">← All work</a></p>
 </article>
 <footer class="site"><div><a href="https://www.linkedin.com/in/michaelwmitchell/">LinkedIn</a><a href="https://www.behance.net/michaelmitchell">Behance</a><a href="mailto:michael@michaelwmitchell.com">Email</a></div><div>© 1999–2026 Michael W. Mitchell</div></footer>
-</div><script src="../lightbox.js" defer></script></body></html>
+</div><style>
+#mapov{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.86);display:flex;align-items:center;justify-content:center;padding:2vh 2vw}
+#mapov[hidden]{display:none}
+#mapov .mf{position:relative;width:100%;max-width:1500px;height:100%;background:var(--bg);border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.2)}
+#mapov iframe{width:100%;height:100%;border:0;display:block}
+#mapov .mx{position:absolute;top:.5rem;right:.6rem;z-index:2;min-width:44px;min-height:44px;border-radius:99px;border:1px solid rgba(255,255,255,.35);background:rgba(20,20,28,.85);color:#fff;font:600 .9rem system-ui,sans-serif;padding:0 .9rem;cursor:pointer}
+</style>
+<div id="mapov" role="dialog" aria-modal="true" aria-label="Zoomable Gifty app map" hidden><div class="mf"><button class="mx" type="button" aria-label="Close map">Close ✕</button><iframe title="Zoomable Gifty app map" data-src="gifty-app-map.html?embed=1"></iframe></div></div>
+<script>(function(){var ov=document.getElementById('mapov'),fr=ov.querySelector('iframe'),last=null;
+function open(){last=document.activeElement;if(!fr.src||fr.src==='about:blank'||!fr.getAttribute('src'))fr.src=fr.dataset.src;ov.hidden=false;document.body.style.overflow='hidden';ov.querySelector('.mx').focus()}
+function close(){ov.hidden=true;document.body.style.overflow='';if(last)last.focus()}
+var img=document.getElementById('mapimg'),btn=document.getElementById('mapbtn');
+img.addEventListener('click',open);img.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
+btn.addEventListener('click',function(e){e.preventDefault();open()});
+ov.querySelector('.mx').addEventListener('click',close);
+ov.addEventListener('click',function(e){if(e.target===ov)close()});
+document.addEventListener('keydown',function(e){if(!ov.hidden&&e.key==='Escape')close()});
+addEventListener('message',function(e){if(e.source===fr.contentWindow&&e.data==='gifty-map-close')close()});
+})()</script>
+<script src="../lightbox.js" defer></script></body></html>
