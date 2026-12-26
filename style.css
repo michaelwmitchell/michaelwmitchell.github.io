@@ -143,3 +143,16 @@ header.site nav a{margin-left:0;display:inline-flex;align-items:center;min-heigh
 .meta{font-size:.9rem}
 @media (max-width:560px){header.site{flex-wrap:wrap;border-radius:26px;padding:.6rem .5rem .5rem 1rem}header.site nav{width:100%;justify-content:space-between}header.site nav a{flex:1;justify-content:center;padding:0 .5rem;font-size:.88rem}}
 .thumb svg{display:block;width:100%;height:100%}
+
+/* Project navigation (end of case studies): quiet outlined pills with a small label, then a separate "All work" pill */
+.pnav{margin:3rem 0 1rem;display:flex;flex-direction:column;gap:1.25rem;align-items:flex-start}
+.pn-row{display:flex;flex-wrap:wrap;gap:1rem;width:100%}
+a.pn{flex:1 1 16rem;max-width:26rem;display:flex;flex-direction:column;gap:.15rem;padding:.9rem 1.5rem;border-radius:999px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.05);text-decoration:none;color:var(--ink);transition:border-color .2s,background .2s}
+a.pn:hover{border-color:var(--y);background:rgba(255,210,60,.08);color:var(--ink)}
+a.pn .pn-l{font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--y)}
+a.pn .pn-t{font-weight:600;font-size:1.05rem;display:flex;justify-content:space-between;gap:.75rem;align-items:center}
+a.pn .pn-t i{font-style:normal;color:var(--y)}
+a.pn-all{display:inline-flex;align-items:center;min-height:44px;padding:0 1.25rem;border-radius:999px;border:1px solid rgba(255,255,255,.18);text-decoration:none;color:var(--muted);font-size:.95rem}
+a.pn-all:hover{color:var(--ink);border-color:rgba(255,255,255,.4)}
+a.pn:focus-visible,a.pn-all:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+@media (max-width:600px){a.pn{max-width:none;flex-basis:100%}}
