@@ -17,6 +17,7 @@
  --r:24px;--r-pill:999px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:96px}
+@media (max-width:560px){html{scroll-padding-top:128px}}
 body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:400 17px/1.6 Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:
  radial-gradient(900px 520px at 10% -5%,rgba(255,210,60,.22),transparent 60%),
@@ -83,11 +84,11 @@ footer{margin-top:40px;font-size:14px;color:var(--mute)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass,.top{background:#1b1b22}}
 </style>
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
 <header class="site"><a class="name" href="index.html">Michael W. Mitchell</a>
-<nav aria-label="Primary"><a href="#work" aria-current="true">Work</a><a href="#about">About</a><a href="archive.html">Archive</a><a href="#contact">Contact</a></nav></header>
+<nav aria-label="Primary"><a href="#top" aria-current="true">Work</a><a href="#about">About</a><a href="archive.html">Archive</a><a href="#contact">Contact</a></nav></header>
 
  <main id="main">
   <section id="work">
@@ -129,7 +130,7 @@ footer{margin-top:40px;font-size:14px;color:var(--mute)}
 <script>
 (function(){var links=[].slice.call(document.querySelectorAll('header.site nav a'));var ids=['work','about','contact'];
  if(!('IntersectionObserver' in window))return;
- var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){if(a.getAttribute('href')==='#'+e.target.id)a.setAttribute('aria-current','true');else if(a.getAttribute('href').charAt(0)==='#')a.removeAttribute('aria-current')})}})},{rootMargin:'-40% 0px -55% 0px'});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){if(a.getAttribute('href')==='#'+(e.target.id==='work'?'top':e.target.id))a.setAttribute('aria-current','true');else if(a.getAttribute('href').charAt(0)==='#')a.removeAttribute('aria-current')})}})},{rootMargin:'-40% 0px -55% 0px'});
  ids.forEach(function(i){var el=document.getElementById(i);if(el)io.observe(el)});})();
 </script>
 </body></html>
