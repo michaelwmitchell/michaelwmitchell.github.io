@@ -5,6 +5,13 @@
 <body><div class="wrap">
 <header class="site"><a class="name" href="../index.html">Michael W. Mitchell</a>
 <nav><a href="../index.html" aria-current=page>Work</a><a href="../index.html#about">About</a><a href="../archive.html">Archive</a><a href="../index.html#contact">Contact</a></nav></header>
+<style>
+/* Page widths: wide things (diagram, map, prototype, blueprint, facts) share the header container; running text stays at a readable width */
+article.wide{max-width:none}
+article.wide p,article.wide ul,article.wide ol,article.wide .lede{max-width:46rem}
+article.wide .facts p,article.wide table p{max-width:none}
+iframe.proto{display:block;height:900px}
+</style>
 <article class="wide"><p class="eyebrow">Featured · Gifty · Co-founder and fractional CDO · 2025–now</p>
 <h1>Running a company’s operating system with AI</h1>
 <p class="lede">I design Gifty’s product and service, and I built the AI system that keeps a three-person, cross-timezone team aligned: a shared knowledge base, scheduled AI sweeps, written guardrails, a service blueprint and a tested handoff.</p>
@@ -65,7 +72,7 @@
 <li><b>Push further.</b>I asked for a more playful card version, then an interactive hero timeline you can zoom from all time down to a single gift, with pulses showing pass-on impact, and finally a hero you can shrink from an iPad-style corner.</li>
 <li><b>Be honest about gaps.</b>All data in the prototypes is invented, and the pass-on idea needs the developer to confirm it can be recorded before it becomes a promise.</li></ol>
 <p><a class="btn" href="gifty-your-gifts.html" target="_blank" rel="noopener">Open the interactive prototype →</a><span class="muted" style="display:block;margin-top:.6rem">The final direction: a zoomable hero graph over a list of every gift, with sample data.</span></p>
-<iframe class="proto" src="gifty-your-gifts.html" title="Interactive prototype of the Your gifts dashboard (sample data)" loading="lazy" style="width:100%;height:640px;border:1px solid var(--line);border-radius:14px;background:#FFD000"></iframe>
+<iframe class="proto" src="gifty-your-gifts.html" title="Interactive prototype of the Your gifts dashboard (sample data)" loading="lazy" style="width:100%;border:1px solid var(--line);border-radius:14px;background:#FFD000" scrolling="no"></iframe>
 <h2>The service blueprint</h2>
 <p>I mapped the whole send-to-claim experience as a service blueprint, so every customer step connects to the screens, emails, systems and people behind it. Each of the nine steps has lanes for what the customer sees, where an AI helper could act, where a person must take over, what runs backstage, and the known fail points. Tool-to-human handoffs are explicit: a payment that arrives but does not fund a gift, a bounced email, a sign-in lockout or a stuck claim each route to a named person, never to the AI. I also defined an escalation ladder and a one-page charter for six AI helpers, saying what each may do, never do, and when it hands off.</p>
 <div class="scrollx"><table class="bp"><thead><tr><th>Step</th><th>Customer</th><th>AI touchpoint (proposed)</th><th>Human handoff</th></tr></thead><tbody>
@@ -109,4 +116,11 @@ ov.addEventListener('click',function(e){if(e.target===ov)close()});
 document.addEventListener('keydown',function(e){if(!ov.hidden&&e.key==='Escape')close()});
 addEventListener('message',function(e){if(e.source===fr.contentWindow&&e.data==='gifty-map-close')close()});
 })()</script>
-<script src="../lightbox.js" defer></script></body></html>
+<script src="../lightbox.js" defer></script><script>
+/* Size the prototype iframe to its own content so only the page scrolls (same-origin page). */
+(function(){var f=document.querySelector('iframe.proto');if(!f)return;
+function fit(){try{var d=f.contentDocument;if(!d||!d.documentElement)return;var h=Math.max(d.documentElement.scrollHeight,d.body?d.body.scrollHeight:0);if(h>200)f.style.height=h+2+'px'}catch(e){}}
+f.addEventListener('load',function(){fit();try{var d=f.contentDocument;if(window.ResizeObserver){new ResizeObserver(fit).observe(d.documentElement);new ResizeObserver(fit).observe(d.body)}d.addEventListener('click',function(){setTimeout(fit,50);setTimeout(fit,400)})}catch(e){}});
+window.addEventListener('resize',fit)})();
+</script>
+</body></html>
