@@ -1,6 +1,5 @@
-/* Optional "Copy email" button next to the visible email address.
-   The address itself stays a normal mailto: link (works everywhere, no JS needed).
-   Buttons marked data-copy copy that value and show a short "Copied" confirmation. */
+/* Links marked data-copy copy that value on click and show data-copied briefly.
+   Without JS (or if copying fails) they stay normal mailto: links. */
 (function () {
   var buttons = document.querySelectorAll('[data-copy]');
   if (!buttons.length) return;
@@ -26,14 +25,15 @@
 
   buttons.forEach(function (b) {
     var label = b.textContent, timer;
-    b.addEventListener('click', function () {
+    b.addEventListener('click', function (e) {
+      e.preventDefault();
       var text = b.getAttribute('data-copy');
       copy(text).then(function () {
-        b.textContent = 'Copied ✓';
+        b.textContent = b.getAttribute('data-copied') || 'Copied ✓';
         live.textContent = 'Email address ' + text + ' copied to clipboard';
         clearTimeout(timer);
         timer = setTimeout(function () { b.textContent = label; live.textContent = ''; }, 2000);
-      }, function () { b.textContent = 'Press ⌘/Ctrl+C to copy'; });
+      }, function () { window.location.href = b.getAttribute('href'); });
     });
   });
 })();
