@@ -1,9 +1,9 @@
-/* "Get in touch" copies the email address instead of opening a mail client.
-   Falls back to mailto: if the clipboard is unavailable. Keyboard accessible
-   (links activate with Enter). Adds a small "or open in mail" link beside buttons. */
+/* Optional "Copy email" button next to the visible email address.
+   The address itself stays a normal mailto: link (works everywhere, no JS needed).
+   Buttons marked data-copy copy that value and show a short "Copied" confirmation. */
 (function () {
-  var links = document.querySelectorAll('a[href^="mailto:"]');
-  if (!links.length) return;
+  var buttons = document.querySelectorAll('[data-copy]');
+  if (!buttons.length) return;
   var live = document.createElement('div');
   live.setAttribute('role', 'status');
   live.setAttribute('aria-live', 'polite');
@@ -11,9 +11,7 @@
   document.body.appendChild(live);
 
   function copy(text) {
-    if (navigator.clipboard && window.isSecureContext) {
-      return navigator.clipboard.writeText(text);
-    }
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
     return new Promise(function (ok, fail) {
       var t = document.createElement('textarea');
       t.value = text; t.setAttribute('readonly', '');
@@ -26,27 +24,16 @@
     });
   }
 
-  links.forEach(function (a) {
-    var href = a.getAttribute('href');
-    var addr = href.replace(/^mailto:/i, '').split('?')[0];
-    var label = a.textContent;
-    var timer;
-    a.title = 'Copy ' + addr;
-    a.addEventListener('click', function (e) {
-      e.preventDefault();
-      copy(addr).then(function () {
-        a.textContent = 'Copied ✓';
-        live.textContent = 'Email address ' + addr + ' copied to clipboard';
+  buttons.forEach(function (b) {
+    var label = b.textContent, timer;
+    b.addEventListener('click', function () {
+      var text = b.getAttribute('data-copy');
+      copy(text).then(function () {
+        b.textContent = 'Copied ✓';
+        live.textContent = 'Email address ' + text + ' copied to clipboard';
         clearTimeout(timer);
-        timer = setTimeout(function () { a.textContent = label; live.textContent = ''; }, 2000);
-      }, function () { window.location.href = href; });
+        timer = setTimeout(function () { b.textContent = label; live.textContent = ''; }, 2000);
+      }, function () { b.textContent = 'Press ⌘/Ctrl+C to copy'; });
     });
-    if (a.classList.contains('btn')) {
-      var alt = document.createElement('a');
-      alt.href = href; alt.textContent = 'or open in mail';
-      alt.className = 'mail-fallback';
-      alt.style.cssText = 'margin-left:.75rem;font-size:.85rem';
-      a.insertAdjacentElement('afterend', alt);
-    }
   });
 })();
