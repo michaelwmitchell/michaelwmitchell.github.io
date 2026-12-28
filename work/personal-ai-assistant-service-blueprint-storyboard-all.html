@@ -26,9 +26,9 @@ table.sbp tr.story th{color:var(--y)}
 .sbs{display:grid;grid-template-columns:minmax(0,1fr);gap:.6rem;min-width:11rem}
 article figure.sb{margin:0;min-width:0;width:100%}
 article figure.sb .ph img{margin:0}
-article figure.sb .ph{position:relative;width:100%;box-sizing:border-box;aspect-ratio:16/10;border:1.5px dashed var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;background:rgba(255,210,60,.06);overflow:hidden}
-article figure.sb .ph span{font-size:.7rem;font-weight:600;color:var(--muted);text-align:center;padding:.3rem}
-article figure.sb .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;border-radius:0}
+article figure.sb .ph{position:relative;width:100%;box-sizing:border-box;height:0;padding-bottom:62.5%;border:1.5px dashed var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;background:rgba(255,210,60,.06);overflow:hidden}
+article figure.sb .ph span{z-index:0;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:600;color:var(--muted);text-align:center;padding:.3rem}
+article figure.sb .ph img{z-index:1;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;border-radius:0}
 article figure.sb figcaption{font-size:.75rem;color:var(--muted);margin-top:.25rem}
 </style></head>
 <body><div class="wrap">
@@ -52,7 +52,7 @@ article figure.sb figcaption{font-size:.75rem;color:var(--muted);margin-top:.25r
 <div><h3><span class="hf h2h">Human ↔ human</span></h3><p>Support, trust and safety and the user’s own contacts. The risk is the person repeating themselves, or a human who cannot see what the agent did.</p></div>
 </div>
 
-<div class="sbnote"><strong>Storyboard preview: all actions.</strong> Panels marked “image pending” are placeholders until the illustrations are generated from the prompts in <code>storyboards/STYLE-GUIDE-AND-PROMPTS.md</code>. Compare with <a href="personal-ai-assistant-service-blueprint-storyboard-key.html">the other version</a> or the <a href="personal-ai-assistant-service-blueprint.html">current page</a>.</div><h2>The blueprint</h2>
+<div class="sbnote"><strong>Storyboard preview: all actions.</strong> Illustrations are AI-generated from the prompts in <code>storyboards/STYLE-GUIDE-AND-PROMPTS.md</code>. Compare with <a href="personal-ai-assistant-service-blueprint-storyboard-key.html">the other version</a> or the <a href="personal-ai-assistant-service-blueprint.html">current page</a>.</div><h2>The blueprint</h2>
 <p class="legend">Scroll sideways on small screens. The dashed line is the line of visibility. Colored tags mark the type of handoff in each phase.</p>
 <div class="bpwrap" role="region" aria-label="Service blueprint table, scrollable" tabindex="0"><table class="sbp">
 <thead><tr><th></th><th scope="col">1. Set up and grant access</th><th scope="col">2. Delegate a task</th><th scope="col">3. The agent works</th><th scope="col">4. Review and approve</th><th scope="col">5. Deal with other people</th><th scope="col">6. When it goes wrong</th></tr></thead>

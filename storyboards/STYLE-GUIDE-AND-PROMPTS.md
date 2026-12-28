@@ -1,6 +1,6 @@
 # Storyboard style guide and panel prompts
 
-Used for the two service blueprints. Generate each panel in ChatGPT (image generation), one conversation per blueprint so the style stays consistent. Save as WebP, 1600x1000, at `img/storyboards/smb/NN.webp` and `img/storyboards/ai/NN.webp`. The pages already point at those paths: drop the files in and the placeholders disappear. The "key moments" pages reuse the same files (marked KEY below), so you only generate each panel once.
+Used for the two service blueprints. The 31 panels in `img/storyboards/` were generated from these prompts with the Figma connector (gpt-image-2.5-flare). To redo one, paste the style paragraph and that panel's prompt into any image tool and overwrite the file. Generate each panel in ChatGPT (image generation), one conversation per blueprint so the style stays consistent. Save as WebP, 1600x1000, at `img/storyboards/smb/NN.webp` and `img/storyboards/ai/NN.webp`. The pages already point at those paths: drop the files in and the placeholders disappear. The "key moments" pages reuse the same files (marked KEY below), so you only generate each panel once.
 
 ## Shared style guide (paste first, in every new conversation)
 
