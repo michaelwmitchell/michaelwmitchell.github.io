@@ -12,9 +12,10 @@
 .textlink{text-decoration:underline;text-underline-offset:4px}
 </style>
 </head>
-<body><div class="wrap">
+<body><a class="skip" href="#main">Skip to content</a><div class="wrap">
 <header class="site"><a class="name" href="../index.html">Michael W. Mitchell</a>
 <nav><a href="../index.html" aria-current=page>Work</a><a href="../index.html#about">About</a><a href="../archive.html">Archive</a><a href="../index.html#contact">Contact</a></nav></header>
+<main id="main" tabindex="-1">
 <style>
 /* Page widths: wide things (diagram, map, prototype, blueprint, facts) share the header container; running text stays at a readable width */
 article.wide{max-width:none}
@@ -42,7 +43,7 @@ iframe.proto{display:block;height:900px}
 <style>
 .sysd{margin:1.5rem 0;display:grid;grid-template-columns:1fr auto 1.15fr auto 1fr auto 1fr;gap:.6rem;align-items:center;font-family:Poppins,system-ui,sans-serif}
 .sysd .gl{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.2);border-radius:18px;-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 10px 30px rgba(0,0,0,.35);padding:.9rem 1rem}
-.sysd h4{margin:0 0 .15rem;font:600 .72rem/1.2 Poppins,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--y,#ffd23c)}
+.sysd h4,.sysd h3{margin:0 0 .15rem;font:600 .72rem/1.2 Poppins,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--y,#ffd23c)}
 .sysd p{margin:0;font-size:.85rem;line-height:1.4;color:var(--ink)}
 .sysd .src{display:grid;gap:.45rem}
 .sysd .src span{display:block;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);padding:.3rem .8rem;font-size:.85rem;font-weight:500;text-align:center}
@@ -52,13 +53,13 @@ iframe.proto{display:block;height:900px}
 @media (max-width:820px){.sysd{grid-template-columns:1fr}.sysd .ar{transform:rotate(90deg)}}
 </style>
 <div class="sysd" role="group" aria-label="How the AI system works: Slack, Drive, GitHub and Figma feed a shared knowledge base called the Brain, which produces a digest every morning and evening for the people who decide.">
-<div class="gl"><h4>Where work happens</h4><div class="src"><span>Slack</span><span>Google Drive</span><span>GitHub</span><span>Figma</span></div></div>
+<div class="gl"><h3>Where work happens</h3><div class="src"><span>Slack</span><span>Google Drive</span><span>GitHub</span><span>Figma</span></div></div>
 <div class="ar" aria-hidden="true">→</div>
-<div class="gl brain"><h4>The Brain</h4><p>A shared knowledge base Claude keeps current, working to written rules: surface contradictions, log its own mistakes.</p></div>
+<div class="gl brain"><h3>The Brain</h3><p>A shared knowledge base Claude keeps current, working to written rules: surface contradictions, log its own mistakes.</p></div>
 <div class="ar" aria-hidden="true">→</div>
-<div class="gl dg"><h4>Twice-daily digest</h4><p>What changed, what is open, where sources disagree.</p><b>Morning</b><b>Evening</b></div>
+<div class="gl dg"><h3>Twice-daily digest</h3><p>What changed, what is open, where sources disagree.</p><b>Morning</b><b>Evening</b></div>
 <div class="ar" aria-hidden="true">→</div>
-<div class="gl"><h4>People who decide</h4><p>A person confirms before anything counts as done.</p></div>
+<div class="gl"><h3>People who decide</h3><p>A person confirms before anything counts as done.</p></div>
 </div>
 <h2>What it caught</h2>
 <ul><li>Conflicting launch dates across an investor deck, a partner proposal and the founders’ notes, put in front of the founders to settle.</li>
@@ -109,7 +110,8 @@ iframe.proto{display:block;height:900px}
 <p>I would start the scorecard before the first shadow run, keep a prompt’s full text under version control rather than retyping it, and add real customer evidence as soon as there is any, because the Brain can only be as good as the sources it reads.</p>
 <nav class="pnav" aria-label="More work"><a class="pn-all" href="../index.html">← All work</a></nav>
 </article>
-<footer class="site"><div><a href="https://www.linkedin.com/in/michaelwmitchell/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://www.behance.net/michaelmitchell" target="_blank" rel="noopener noreferrer">Behance</a><a href="mailto:michael@michaelwmitchell.com">Email</a></div><div>© 1999–2026 Michael W. Mitchell</div></footer>
+</main>
+<footer class="site"><div><a href="https://www.linkedin.com/in/michaelwmitchell/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a><a href="https://www.behance.net/michaelmitchell" target="_blank" rel="noopener noreferrer">Behance<span class="sr-only"> (opens in a new tab)</span></a><a href="mailto:michael@michaelwmitchell.com">Email</a></div><div>© 1999–2026 Michael W. Mitchell</div></footer>
 </div><style>
 #mapov{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.86);display:flex;align-items:center;justify-content:center;padding:2vh 2vw}
 #mapov[hidden]{display:none}
