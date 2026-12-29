@@ -28,6 +28,9 @@ article figure.sb .ph{position:relative;width:100%;box-sizing:border-box;height:
 article figure.sb .ph span{z-index:0;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:600;color:var(--muted);text-align:center;padding:.3rem}
 article figure.sb .ph img{z-index:1;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;border-radius:0}
 article figure.sb figcaption{font-size:.75rem;color:var(--muted);margin-top:.25rem}
+table.sbp thead th:first-child,table.sbp th[scope=row]{position:sticky;left:0;z-index:2;background-color:var(--bg,#0b0b0f);background-image:linear-gradient(rgba(255,255,255,.07),rgba(255,255,255,.07));box-shadow:2px 0 0 var(--line)}
+table.sbp thead th:first-child{z-index:3;background-image:linear-gradient(rgba(255,210,60,.14),rgba(255,210,60,.14))}
+@media(max-width:640px){table.sbp th[scope=row]{width:6rem;min-width:6rem;max-width:6rem;font-size:.6rem;letter-spacing:0;padding:.5rem .4rem;overflow-wrap:break-word;hyphens:auto}table.sbp thead th:first-child{width:6rem;min-width:6rem;padding:.5rem .4rem}}
 </style></head>
 <body><a class="skip" href="#main">Skip to content</a><div class="wrap">
 <header class="site"><a class="name" href="../index.html">Michael W. Mitchell</a>

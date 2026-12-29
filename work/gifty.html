@@ -93,11 +93,11 @@ iframe.proto{display:block;height:900px}
 <iframe class="proto" src="gifty-your-gifts.html" title="Interactive prototype of the Your gifts dashboard (sample data)" loading="lazy" style="width:100%;border:1px solid var(--line);border-radius:14px;background:#FFD000" scrolling="no"></iframe>
 <h2>The service blueprint</h2>
 <p>I mapped the whole send-to-claim experience as a service blueprint, so every customer step connects to the screens, emails, systems and people behind it. Each of the nine steps has lanes for what the customer sees, where an AI helper could act, where a person must take over, what runs backstage, and the known fail points. Tool-to-human handoffs are explicit: a payment that arrives but does not fund a gift, a bounced email, a sign-in lockout or a stuck claim each route to a named person, never to the AI. I also defined an escalation ladder and a one-page charter for six AI helpers, saying what each may do, never do, and when it hands off.</p>
-<div class="scrollx"><table class="bp"><thead><tr><th>Step</th><th>Customer</th><th>AI touchpoint (proposed)</th><th>Human handoff</th></tr></thead><tbody>
-<tr><td>1–3</td><td>Choose a gift, say who it is for, personalise it</td><td>Copy guard checks messages against banned claims</td><td>None</td></tr>
-<tr><td>4–5</td><td>Sign in, fund, send or share</td><td>Answers “where is my payment?” from live state, read-only</td><td>Payment arrived but gift not funded; email bounce</td></tr>
-<tr><td>6–7</td><td>Recipient previews and opens</td><td>Plain-language help on what the gift is and how to sign in</td><td>Lockout or wrong person bound: person only</td></tr>
-<tr><td>8–9</td><td>Wait, learn, claim</td><td>Explains fees on withdrawal</td><td>Stuck claim or missing withdrawal: person only</td></tr></tbody></table></div>
+<div class="scrollx"><table class="bp"><thead><tr><th scope="col">Step</th><th scope="col">Customer</th><th scope="col">AI touchpoint (proposed)</th><th scope="col">Human handoff</th></tr></thead><tbody>
+<tr><th scope="row">1–3</th><td>Choose a gift, say who it is for, personalise it</td><td>Copy guard checks messages against banned claims</td><td>None</td></tr>
+<tr><th scope="row">4–5</th><td>Sign in, fund, send or share</td><td>Answers “where is my payment?” from live state, read-only</td><td>Payment arrived but gift not funded; email bounce</td></tr>
+<tr><th scope="row">6–7</th><td>Recipient previews and opens</td><td>Plain-language help on what the gift is and how to sign in</td><td>Lockout or wrong person bound: person only</td></tr>
+<tr><th scope="row">8–9</th><td>Wait, learn, claim</td><td>Explains fees on withdrawal</td><td>Stuck claim or missing withdrawal: person only</td></tr></tbody></table></div>
 <h2>Also in this work</h2>
 <ul><li>Heuristic usability scan across every screen and size (Nielsen heuristics plus accessibility): 199 issues logged and triaged by severity.</li>
 <li>A GDPR readiness review across the same screens, which produced 28 findings and questions for counsel. It is a readiness exercise, not a compliance sign-off.</li>

@@ -162,3 +162,8 @@ a.pn:focus-visible,a.pn-all:focus-visible{outline:3px solid var(--y);outline-off
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 main:focus{outline:none}
 a:focus-visible,button:focus-visible,.chip:focus-visible,.card:focus-visible,.tile:focus-visible{outline:3px solid var(--y);outline-offset:3px;border-radius:6px}
+
+.scrollx table.bp thead th:first-child,.scrollx table.bp tbody th[scope=row]{position:sticky;left:0;z-index:2;text-align:left;box-shadow:2px 0 0 var(--line)}
+.scrollx table.bp tbody th[scope=row]{background:var(--bg);color:var(--ink);font-weight:600}
+.scrollx table.bp thead th:first-child{z-index:3}
+@media(max-width:640px){.scrollx table.bp thead th:first-child,.scrollx table.bp tbody th[scope=row]{width:5.5rem;min-width:5.5rem;max-width:5.5rem;font-size:.72rem;padding:.5rem .4rem;overflow-wrap:anywhere}}
