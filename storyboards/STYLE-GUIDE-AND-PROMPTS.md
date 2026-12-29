@@ -82,3 +82,17 @@ After the style paragraph, give the character line, then the panel scene. Prefix
   Prompt: Sam on a support chat, a human agent on the other side can see a clear timeline of what the assistant did.
 - **14** · phase 6 · Restores trust · `img/storyboards/ai/14.webp`
   Prompt: Sam relaxed again, the assistant glyph showing a small shield with a check; the permissions card now has a tighter limit.
+
+### Gifty AI-forward case study blueprint (Claude artifact)
+
+Nine panels, one per customer step, in `img/storyboards/gifty-blueprint/NN.webp` (1536x1024), generated with the Figma connector (gpt-image-2.5-flare) from the shared style guide above. Characters: Ana, the sender (30s, dark bob, yellow jacket) in 01-05; Ben, the recipient (20s, curly short hair, blue hoodie) in 06-09.
+
+- **01** Choose gift: Ana on a phone choosing a gift; a coin glyph and an amount slider on screen.
+- **02** Who is it for: Ana typing a recipient name and email into two empty fields.
+- **03** Personalise: Ana choosing an occasion icon, writing a short message and previewing the gift card on a laptop.
+- **04** Sign in and fund: Ana signing in with a key icon, then paying; a coin travels into a gift box with a spinner.
+- **05** Deliver: Ana choosing between send by email and share a link; a paper plane flies off.
+- **06** Recipient previews: Ben taps a link and sees a gift preview card, curious and a little unsure.
+- **07** Recipient opens: Ben signs in; a key and matching envelope check bind the gift box to his profile.
+- **08** Wait and learn: Ben with a sealed, padlocked gift box and calendar glyph, watching a short lesson video.
+- **09** Claim and use: Ben taps claim; a coin moves from the opened box into his balance wallet with a withdraw arrow.
