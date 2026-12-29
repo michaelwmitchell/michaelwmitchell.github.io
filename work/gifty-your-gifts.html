@@ -23,7 +23,7 @@ h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:40px;line-heigh
 .seg{position:relative;display:flex;background:rgba(10,10,10,.10);border-radius:14px;padding:2px;margin-bottom:12px}
 .seg .thumb{position:absolute;top:2px;bottom:2px;left:2px;width:calc((100% - 4px)/4);background:#fff;border-radius:12px;box-shadow:0 3px 8px rgba(0,0,0,.12),0 3px 1px rgba(0,0,0,.04);transition:transform .35s cubic-bezier(.3,.9,.3,1)}
 .seg button{position:relative;flex:1;height:52px;border:0;background:transparent;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer}
-.seg .l{font-size:12px;font-weight:500}.seg .n{font-size:11px;color:#6A665C}
+.seg .l{font-size:12px;font-weight:500}.seg .n{font-size:11px;color:#3B3727}
 .seg button[aria-selected=true] .l{font-weight:600}
 .hero{position:relative;background:#fff;border-radius:28px;overflow:hidden;touch-action:none;user-select:none}
 .hero canvas{display:block;width:100%;cursor:crosshair}
@@ -91,16 +91,16 @@ h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:40px;line-heigh
 .lc .pill{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:11px;background:rgba(255,255,255,.7);font-size:12px;font-weight:600;margin-top:3px}
 .lc .pill i{width:8px;height:8px;border-radius:4px}
 .lc .amt{font-family:Anton,Impact,sans-serif;font-size:28px;margin-left:auto}
-.lc .msg{font-size:14px;line-height:1.4}.lc .meta{font-size:12px;opacity:.7}
+.lc .msg{font-size:14px;line-height:1.4}.lc .meta{font-size:12px;opacity:.85}
 .lc .imp2{margin-top:auto;font-size:13px;border-radius:14px;padding:9px 12px;background:rgba(36,138,61,.16);color:#0F3D1D;font-weight:500}
 .lc .imp2.none{background:rgba(255,255,255,.5);color:inherit;opacity:.8;font-weight:400}
 .lc .btn{height:48px;border-radius:24px;border:0;background:#0A0A0A;color:#fff;font-size:15px;font-weight:600;cursor:pointer}
 .gcard{transition:left .65s cubic-bezier(.2,.8,.2,1),top .65s cubic-bezier(.2,.8,.2,1),width .65s cubic-bezier(.2,.8,.2,1),height .65s cubic-bezier(.2,.8,.2,1),border-radius .65s cubic-bezier(.2,.8,.2,1)}
 </style>
 
-<div class="wrap">
+<div class="wrap" role="main">
   <div class="top2"><div><h1 id="h1">Your gifts</h1><p id="hp"></p></div>
-    <div class="mseg" id="mseg"><div class="th" id="mth"></div><button data-m="recv" aria-selected="true">Received</button><button data-m="given" aria-selected="false">Given</button></div></div>
+    <div class="mseg" id="mseg" role="tablist" aria-label="Received or given"><div class="th" id="mth"></div><button role="tab" data-m="recv" aria-selected="true">Received</button><button role="tab" data-m="given" aria-selected="false">Given</button></div></div>
   <div class="seg" role="tablist" id="seg" style="margin-top:12px">
     <div class="thumb" id="thumb"></div>
     <button role="tab" aria-selected="true" data-v="time"><span class="l">Timeline</span><span class="n">size + time</span></button>
@@ -110,7 +110,7 @@ h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:40px;line-heigh
   </div>
   <div class="hw">
     <div class="hero" id="hero"><canvas id="cv"></canvas>
-      <button class="grip" id="grip" role="slider" aria-label="Graph height" aria-valuemin="170" aria-valuemax="560"><svg width="44" height="44" viewBox="0 0 44 44" fill="none"><path d="M35.8 19.6A20 20 0 0 1 21 35.6" stroke="#0A0A0A" stroke-width="3.4" stroke-linecap="round"/></svg></button></div>
+      <button class="grip" id="grip" role="slider" aria-label="Graph height" aria-valuemin="170" aria-valuemax="560" aria-valuenow="440"><svg width="44" height="44" viewBox="0 0 44 44" fill="none"><path d="M35.8 19.6A20 20 0 0 1 21 35.6" stroke="#0A0A0A" stroke-width="3.4" stroke-linecap="round"/></svg></button></div>
     <div class="sub"><div class="crumbs" id="crumbs"></div>
       <div class="sw sm"><span>Impact</span><button class="tr" id="imp" role="switch" aria-checked="true" aria-label="Show impact"><i></i></button></div></div>
   </div>
@@ -471,7 +471,7 @@ $('#thumb').style.transform='translateX(0)';
   const end=()=>{if(!on)return;on=false;const snaps=[190,300,W<600?420:440];let b=snaps[0];snaps.forEach(v=>{if(Math.abs(v-Htgt)<Math.abs(b-Htgt))b=v;});if(Math.abs(b-Htgt)<26)Htgt=b;};
   g.addEventListener('pointerup',end);g.addEventListener('pointercancel',end);
   g.addEventListener('dblclick',()=>{Htgt=Htgt<260?(W<600?420:440):190;});
-  g.addEventListener('keydown',e=>{if(e.key=='ArrowUp'||e.key=='ArrowDown'){e.preventDefault();Htgt=clamp(Htgt+(e.key=='ArrowUp'?-20:20),170,560);}});
+  g.addEventListener('keydown',e=>{if(e.key=='ArrowUp'||e.key=='ArrowDown'){e.preventDefault();Htgt=clamp(Htgt+(e.key=='ArrowUp'?-20:20),170,560);g.setAttribute('aria-valuenow',Math.round(Htgt));}});
 })();
 /* mode + list */
 const money=n=>'$'+n.toLocaleString();
